@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { SignJWT } from "jose";
 import { getJwtSecret } from "@/backend/lib/auth";
 
@@ -9,11 +10,19 @@ type ResettableAccount = {
   save(): Promise<unknown>;
 };
 
-// Creates a one-hour, one-time reset token, stores it on the account and
-// returns the link to email. Returns null when no safe origin is configured.
+// Only a hash of the reset token is stored, so a leaked database copy can't
+// be used to reset anyone's password.
+export function hashResetToken(token: string): string {
+  return createHash("sha256").update(token).digest("hex");
+}
+
+// Creates a one-time reset token (one hour unless told otherwise), stores its
+// hash on the account and returns the link to email. Returns null when no
+// safe origin is configured.
 export async function issuePasswordResetLink(
   account: ResettableAccount,
   accountType: "staff" | "user",
+  validHours = 1,
 ): Promise<string | null> {
   // Never build the link from the Host header: a forged header would
   // send the reset token to an attacker-controlled domain.
@@ -33,12 +42,12 @@ export async function issuePasswordResetLink(
   })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
-    .setExpirationTime("1h")
+    .setExpirationTime(`${validHours}h`)
     .sign(getJwtSecret());
 
-  // Save token to DB for one-time use validation
-  account.resetPasswordToken = token;
-  account.resetPasswordExpires = new Date(Date.now() + 3600000); // 1 hour
+  // Save the token hash to DB for one-time use validation
+  account.resetPasswordToken = hashResetToken(token);
+  account.resetPasswordExpires = new Date(Date.now() + validHours * 3600000);
   await account.save();
 
   return `${origin}/reset-password?token=${token}`;

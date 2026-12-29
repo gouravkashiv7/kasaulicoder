@@ -13,7 +13,7 @@ export async function POST(req: Request) {
     const auth = await requireDirector();
     if ("error" in auth) return auth.error;
 
-    if (!rateLimit(req, "director-upload", 30, 10 * 60 * 1000)) {
+    if (!(await rateLimit(req, "director-upload", 30, 10 * 60 * 1000))) {
       return NextResponse.json(
         { error: "Too many uploads. Try again shortly." },
         { status: 429 },

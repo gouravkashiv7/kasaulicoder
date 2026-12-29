@@ -24,7 +24,8 @@ export interface StaffWelcomeEmailOptions {
   role: string;
   designation?: string;
   roleDescription?: string;
-  plainPassword: string;
+  // One-time link where the new member chooses their own password
+  setPasswordUrl: string | null;
 }
 
 const getRoleLabel = (role: string) => {
@@ -60,8 +61,14 @@ const getRoleColor = (role: string) => {
 export const sendStaffWelcomeEmail = async (
   opts: StaffWelcomeEmailOptions,
 ): Promise<void> => {
-  const { toEmail, toName, role, designation, roleDescription, plainPassword } =
-    opts;
+  const {
+    toEmail,
+    toName,
+    role,
+    designation,
+    roleDescription,
+    setPasswordUrl,
+  } = opts;
 
   const roleLabel = getRoleLabel(role);
   const roleColor = getRoleColor(role);
@@ -130,21 +137,13 @@ export const sendStaffWelcomeEmail = async (
             <td style="padding:28px 48px 0;">
               <div style="background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:28px 32px;">
                 <p style="margin:0 0 18px;font-size:13px;font-weight:700;color:#64748b;letter-spacing:0.6px;text-transform:uppercase;">
-                  🔐 Your Login Credentials
+                  🔐 Your Login
                 </p>
                 <table width="100%" cellpadding="0" cellspacing="0">
                   <tr>
-                    <td style="padding-bottom:14px;">
+                    <td>
                       <p style="margin:0;font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px;">Email Address</p>
                       <p style="margin:4px 0 0;font-size:16px;color:#1e293b;font-weight:700;word-break:break-all;">${esc(toEmail)}</p>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <p style="margin:0;font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px;">Temporary Password</p>
-                      <div style="margin-top:6px;display:inline-block;background:#1e293b;border-radius:8px;padding:10px 20px;">
-                        <code style="font-size:18px;font-weight:800;color:#f8fafc;letter-spacing:2px;font-family:'Courier New',monospace;">${esc(plainPassword)}</code>
-                      </div>
                     </td>
                   </tr>
                 </table>
@@ -163,10 +162,14 @@ export const sendStaffWelcomeEmail = async (
                     </td>
                     <td>
                       <p style="margin:0;font-size:13px;font-weight:700;color:#c2410c;">
-                        Change your password immediately after first login
+                        Set your own password to get started
                       </p>
                       <p style="margin:4px 0 0;font-size:13px;color:#7c2d12;line-height:1.6;">
-                        This is a <strong>temporary password</strong>. For your security, please update it to something strong and unique as soon as you log in from the staff portal.
+                        ${
+                          setPasswordUrl
+                            ? "Passwords are never sent by email. Use the button below to choose yours. The link works once and expires in 72 hours."
+                            : "Passwords are never sent by email. Open the login page and choose <strong>Forgot password</strong> to set yours."
+                        }
                       </p>
                     </td>
                   </tr>
@@ -178,8 +181,8 @@ export const sendStaffWelcomeEmail = async (
           <!-- CTA Button -->
           <tr>
             <td style="padding:32px 48px 0;text-align:center;">
-              <a href="https://kasaulicoder.com/login" style="display:inline-block;background:linear-gradient(135deg,#1a1a2e,#0f3460);color:#ffffff;text-decoration:none;font-size:15px;font-weight:700;padding:14px 36px;border-radius:10px;letter-spacing:0.3px;">
-                Login to Your Account →
+              <a href="${esc(setPasswordUrl || "https://kasaulicoder.com/login")}" style="display:inline-block;background:linear-gradient(135deg,#1a1a2e,#0f3460);color:#ffffff;text-decoration:none;font-size:15px;font-weight:700;padding:14px 36px;border-radius:10px;letter-spacing:0.3px;">
+                ${setPasswordUrl ? "Set Your Password →" : "Login to Your Account →"}
               </a>
             </td>
           </tr>

@@ -3,13 +3,14 @@ import { jwtVerify } from "jose";
 import { NextResponse } from "next/server";
 import { getJwtSecret } from "@/backend/lib/auth";
 import connectDB from "@/backend/lib/db";
+import { hashResetToken } from "@/backend/lib/passwordReset";
 import { rateLimit } from "@/backend/lib/rateLimit";
 import Staff from "@/backend/models/Staff";
 import User from "@/backend/models/User";
 
 export async function POST(req: Request) {
   try {
-    if (!rateLimit(req, "reset", 10, 3600000)) {
+    if (!(await rateLimit(req, "reset", 10, 3600000))) {
       return NextResponse.json(
         { error: "Too many requests. Please try again later." },
         { status: 429 },
@@ -55,7 +56,7 @@ export async function POST(req: Request) {
     const account = await Model.findOneAndUpdate(
       {
         _id: payload.id,
-        resetPasswordToken: token,
+        resetPasswordToken: hashResetToken(token),
         resetPasswordExpires: { $gt: Date.now() },
       },
       {

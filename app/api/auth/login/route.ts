@@ -7,9 +7,13 @@ import { rateLimit, rateLimitKey } from "@/backend/lib/rateLimit";
 import Staff from "@/backend/models/Staff";
 import User from "@/backend/models/User";
 
+// Hash of a discarded random string: no password matches it
+const DUMMY_HASH =
+  "$2b$12$BcNfyV6uR1Ar2UJ1AVjb6u1EWV9it/T9SVvhSWb/vroo1AV7f56BC";
+
 export async function POST(req: Request) {
   try {
-    if (!rateLimit(req, "login", 10, 900000)) {
+    if (!(await rateLimit(req, "login", 10, 900000))) {
       return NextResponse.json(
         { error: "Too many requests. Please try again later." },
         { status: 429 },
@@ -30,7 +34,14 @@ export async function POST(req: Request) {
       );
     }
 
-    if (!rateLimitKey("login-email", email.trim().toLowerCase(), 10, 900000)) {
+    if (
+      !(await rateLimitKey(
+        "login-email",
+        email.trim().toLowerCase(),
+        10,
+        900000,
+      ))
+    ) {
       return NextResponse.json(
         { error: "Too many requests. Please try again later." },
         { status: 429 },
@@ -62,16 +73,14 @@ export async function POST(req: Request) {
         .select("+password")) as unknown as LoginAccount | null;
     }
 
-    if (!account) {
-      return NextResponse.json(
-        { error: "Invalid email or password" },
-        { status: 401 },
-      );
-    }
+    // An unknown email is still checked against a hash, so the reply takes
+    // as long as a wrong password and doesn't reveal which emails exist
+    const isMatch = await bcrypt.compare(
+      password,
+      account?.password ?? DUMMY_HASH,
+    );
 
-    const isMatch = await bcrypt.compare(password, account.password);
-
-    if (!isMatch) {
+    if (!account || !isMatch) {
       return NextResponse.json(
         { error: "Invalid email or password" },
         { status: 401 },

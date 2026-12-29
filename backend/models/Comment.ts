@@ -25,5 +25,8 @@ const CommentSchema: Schema = new Schema(
   { timestamps: true },
 );
 
+// Approved comments of one post, newest first
+CommentSchema.index({ blogId: 1, status: 1, createdAt: -1 });
+
 export default mongoose.models.Comment ||
   mongoose.model<IComment>("Comment", CommentSchema);

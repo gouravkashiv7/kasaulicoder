@@ -299,6 +299,11 @@ export default function RootLayout({
           {themeInitScript}
         </Script>
         <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
           rel="stylesheet"
           // display=block avoids flashing icon ligature names as text
           href={iconFontUrl}

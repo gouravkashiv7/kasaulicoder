@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import connectDB from "@/backend/lib/db";
+import { staffImageUrl } from "@/backend/lib/staffImage";
 import Blog from "@/backend/models/Blog";
 import "@/backend/models/Staff";
 import InsightsArticles, {
@@ -30,10 +31,22 @@ async function getPublicBlogs(): Promise<Article[]> {
       .populate("authorId", "name image")
       .lean();
     // The list only shows the read time, so the article body isn't sent.
-    const list = blogs.map(({ content, ...blog }) => ({
-      ...blog,
-      readMinutes: readingMinutes(content),
-    }));
+    // Author photos go out as cacheable URLs, not the base64 in the database.
+    const list = blogs.map(({ content, ...blog }) => {
+      const author = blog.authorId as unknown as {
+        _id: unknown;
+        name: string;
+        image?: string;
+      } | null;
+      return {
+        ...blog,
+        authorId: author && {
+          name: author.name,
+          image: staffImageUrl(author._id, author.image),
+        },
+        readMinutes: readingMinutes(content),
+      };
+    });
     // Plain JSON so ObjectIds and Dates can cross into the client component.
     return JSON.parse(JSON.stringify(list));
   } catch (error) {

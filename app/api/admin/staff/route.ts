@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
 import { isValidObjectId } from "mongoose";
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { parseImageDataUrl } from "@/backend/lib/attachments";
 import { getServerSession } from "@/backend/lib/auth";
 import connectDB, { EMAIL_COLLATION } from "@/backend/lib/db";
@@ -9,6 +9,8 @@ import {
   sendAccountDeactivationEmail,
   sendStaffWelcomeEmail,
 } from "@/backend/lib/email";
+import { issuePasswordResetLink } from "@/backend/lib/passwordReset";
+import { staffImageUrl } from "@/backend/lib/staffImage";
 import Staff from "@/backend/models/Staff";
 import User from "@/backend/models/User";
 
@@ -56,9 +58,18 @@ export async function GET() {
       .select(
         "name email role designation roleDescription website image isActive isDirector createdAt",
       )
-      .sort({ createdAt: -1 });
+      .sort({ createdAt: -1 })
+      .lean();
 
-    return NextResponse.json(staffMembers);
+    // Photos go out as small cacheable URLs, not the base64 in the database.
+    // The image route only serves active staff, so a deactivated member's
+    // photo stays inline.
+    return NextResponse.json(
+      staffMembers.map((m) => ({
+        ...m,
+        image: m.isActive === false ? m.image : staffImageUrl(m._id, m.image),
+      })),
+    );
   } catch (error) {
     console.error(error);
     return NextResponse.json(
@@ -163,17 +174,22 @@ export async function POST(req: Request) {
       isDirector: isDirector === true,
     });
 
-    // Send welcome email (fire-and-forget — don't block the response)
-    sendStaffWelcomeEmail({
-      toEmail: email,
-      toName: name,
-      role,
-      designation,
-      roleDescription,
-      plainPassword: password,
-    }).catch((err) =>
-      console.error("[WelcomeEmail] Failed to send welcome email:", err),
-    );
+    // Send welcome email after the response. It carries a one-time link to
+    // set a password, never the password itself.
+    after(async () => {
+      try {
+        await sendStaffWelcomeEmail({
+          toEmail: newStaff.email,
+          toName: name,
+          role,
+          designation,
+          roleDescription,
+          setPasswordUrl: await issuePasswordResetLink(newStaff, "staff", 72),
+        });
+      } catch (err) {
+        console.error("[WelcomeEmail] Failed to send welcome email:", err);
+      }
+    });
 
     return NextResponse.json(
       {
@@ -320,9 +336,13 @@ export async function PUT(req: Request) {
       );
     }
 
-    // Validate a changed photo before saving anything. "" removes it, and a
-    // photo sent back unchanged is left alone.
-    if (typeof image === "string" && image !== "" && image !== staff.image) {
+    // Validate a changed photo before saving anything. "" removes it. A photo
+    // sent back unchanged (the URL from GET, or the same data) is left alone.
+    const imageChanged =
+      typeof image === "string" &&
+      (image === "" || image.startsWith("data:")) &&
+      image !== staff.image;
+    if (imageChanged && image !== "") {
       const parsed = parseImageDataUrl(image);
       if ("error" in parsed) {
         return NextResponse.json({ error: parsed.error }, { status: 400 });
@@ -367,7 +387,7 @@ export async function PUT(req: Request) {
     if (designation !== undefined) staff.designation = designation;
     if (roleDescription !== undefined) staff.roleDescription = roleDescription;
     if (website !== undefined) staff.website = cleanWebsite(website);
-    if (typeof image === "string") staff.image = image;
+    if (imageChanged) staff.image = image;
     if (
       isSuper &&
       role &&

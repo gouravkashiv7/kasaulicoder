@@ -42,5 +42,9 @@ if (mongoose.models.Blog) {
   }
 }
 
+// Public list (live posts, newest first) and each member's own posts
+BlogSchema.index({ status: 1, createdAt: -1 });
+BlogSchema.index({ authorId: 1, createdAt: -1 });
+
 export default mongoose.models.Blog ||
   mongoose.model<IBlog>("Blog", BlogSchema);

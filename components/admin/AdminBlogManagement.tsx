@@ -152,7 +152,11 @@ const AdminBlogManagement = () => {
                     </td>
                     <td className="px-6 py-4 text-right">
                       <a
-                        href={`/blogs/${blog.slug}`}
+                        href={
+                          blog.status === "active"
+                            ? `/blogs/${blog.slug}`
+                            : `/blogs/preview/${blog.slug}`
+                        }
                         target="_blank"
                         rel="noopener noreferrer"
                         className="mr-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-foreground/5 text-foreground/70 hover:bg-foreground/10"

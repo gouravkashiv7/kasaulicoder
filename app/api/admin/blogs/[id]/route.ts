@@ -1,4 +1,5 @@
 import { isValidObjectId } from "mongoose";
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { getServerSession } from "@/backend/lib/auth";
 import connectDB from "@/backend/lib/db";
@@ -51,6 +52,10 @@ export async function PATCH(
     if (!blog) {
       return NextResponse.json({ error: "Blog not found." }, { status: 404 });
     }
+
+    // Cached pages must show or hide the post straight away
+    revalidatePath(`/blogs/${blog.slug}`);
+    revalidatePath("/blogs");
 
     return NextResponse.json(
       {

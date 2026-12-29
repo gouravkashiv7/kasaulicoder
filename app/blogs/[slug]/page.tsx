@@ -1,33 +1,22 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { cache } from "react";
-import { getServerSession } from "@/backend/lib/auth";
-import connectDB from "@/backend/lib/db";
-import { staffImageUrl } from "@/backend/lib/staffImage";
-import Blog from "@/backend/models/Blog";
-import Comment from "@/backend/models/Comment";
-import "@/backend/models/Staff";
-import BlogContent, {
-  type BlogType,
-  type CommentType,
-} from "@/components/blogs/BlogContent";
+import { getBlogPage } from "@/backend/lib/blogs";
+import BlogContent from "@/components/blogs/BlogContent";
 
-// Live posts are public; superadmins can also preview inactive ones.
-// cache() lets generateMetadata and the page share one database query.
-const findViewableBlog = cache(async (slug: string) => {
-  await connectDB();
-  const session = await getServerSession();
-  const canPreview = session?.type === "admin" && session.role === "superadmin";
-  return Blog.findOne(canPreview ? { slug } : { slug, status: "active" })
-    .populate("authorId", "name image designation roleDescription isActive")
-    .lean();
-});
+// Each post is rendered on first visit, then cached and re-read from the
+// database at most once a minute. Superadmins preview inactive posts at
+// /blogs/preview/[slug].
+export const revalidate = 60;
+
+export function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata(props: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const params = await props.params;
-  const blog = await findViewableBlog(params.slug);
+  const blog = (await getBlogPage(params.slug))?.blog;
 
   if (!blog) {
     return {
@@ -50,37 +39,14 @@ export default async function BlogPostPage(props: {
   params: Promise<{ slug: string }>;
 }) {
   const params = await props.params;
-  const blog = await findViewableBlog(params.slug);
-  if (!blog) notFound();
-
-  const comments = await Comment.find({
-    blogId: blog._id,
-    status: "approved",
-  })
-    .select("userName content createdAt")
-    .sort({ createdAt: -1 })
-    .lean();
-
-  // Plain JSON so ObjectIds and Dates can cross into the client component.
-  const plainBlog: BlogType = JSON.parse(JSON.stringify(blog));
-  if (plainBlog.authorId) {
-    const author = blog.authorId as unknown as {
-      _id: unknown;
-      image?: string;
-      isActive?: boolean;
-    };
-    // Keep a former member's byline, but their photo is no longer served
-    plainBlog.authorId.image =
-      author.isActive === false
-        ? undefined
-        : staffImageUrl(author._id, author.image);
-  }
+  const page = await getBlogPage(params.slug);
+  if (!page) notFound();
 
   return (
     <BlogContent
       slug={params.slug}
-      blog={plainBlog}
-      initialComments={JSON.parse(JSON.stringify(comments)) as CommentType[]}
+      blog={page.blog}
+      initialComments={page.comments}
     />
   );
 }

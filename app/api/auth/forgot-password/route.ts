@@ -8,7 +8,7 @@ import User from "@/backend/models/User";
 
 export async function POST(req: Request) {
   try {
-    if (!rateLimit(req, "forgot", 5, 3600000)) {
+    if (!(await rateLimit(req, "forgot", 5, 3600000))) {
       return NextResponse.json(
         { error: "Too many requests. Please try again later." },
         { status: 429 },
@@ -23,7 +23,9 @@ export async function POST(req: Request) {
 
     // Caps reset emails per address; answers as if sent so the limit
     // doesn't reveal whether the account exists.
-    if (!rateLimitKey("forgot-email", email.toLowerCase(), 3, 3600000)) {
+    if (
+      !(await rateLimitKey("forgot-email", email.toLowerCase(), 3, 3600000))
+    ) {
       return NextResponse.json({
         message:
           "If an account exists with this email, you will receive a reset link shortly.",

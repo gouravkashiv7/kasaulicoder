@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { getServerSession } from "@/backend/lib/auth";
 import connectDB from "@/backend/lib/db";
@@ -12,7 +13,7 @@ export async function POST(
   { params }: { params: Promise<{ slug: string }> },
 ) {
   try {
-    if (!rateLimit(req, "blog-comment", 10, 10 * 60 * 1000)) {
+    if (!(await rateLimit(req, "blog-comment", 10, 10 * 60 * 1000))) {
       return NextResponse.json(
         { error: "Too many comments. Please try again later." },
         { status: 429 },
@@ -80,6 +81,9 @@ export async function POST(
       content,
       status: "approved", // Automatically approved for now
     });
+
+    // The post page is cached; rebuild it so the comment shows on reload
+    revalidatePath(`/blogs/${blog.slug}`);
 
     return NextResponse.json(
       {

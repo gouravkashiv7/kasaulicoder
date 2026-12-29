@@ -22,7 +22,7 @@ export async function POST(
     const auth = await requireDirector();
     if ("error" in auth) return auth.error;
 
-    if (!rateLimit(req, "director-email", 10, 10 * 60 * 1000)) {
+    if (!(await rateLimit(req, "director-email", 10, 10 * 60 * 1000))) {
       return NextResponse.json(
         { error: "Too many emails. Try again shortly." },
         { status: 429 },

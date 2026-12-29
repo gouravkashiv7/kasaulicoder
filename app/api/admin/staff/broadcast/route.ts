@@ -53,7 +53,7 @@ export async function POST(req: Request) {
     if ("error" in guard) return guard.error;
     const { session } = guard;
 
-    if (!rateLimit(req, "staff-broadcast", 10, 3600000)) {
+    if (!(await rateLimit(req, "staff-broadcast", 10, 3600000))) {
       return NextResponse.json(
         { error: "Too many requests. Please try again later." },
         { status: 429 },

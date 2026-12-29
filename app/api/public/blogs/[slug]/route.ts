@@ -3,6 +3,7 @@ export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import { getServerSession } from "@/backend/lib/auth";
 import connectDB from "@/backend/lib/db";
+import { staffImageUrl } from "@/backend/lib/staffImage";
 import Blog from "@/backend/models/Blog";
 import Comment from "@/backend/models/Comment";
 
@@ -30,11 +31,20 @@ export async function GET(
     // Fetch the blog post
     const blog = await Blog.findOne(
       canPreview ? { slug } : { slug, status: "active" },
-    ).populate("authorId", "name image designation roleDescription");
+    )
+      .populate("authorId", "name image designation roleDescription")
+      .lean();
 
     if (!blog) {
       return NextResponse.json({ error: "Blog not found." }, { status: 404 });
     }
+
+    // The author photo goes out as a cacheable URL, not the stored base64
+    const author = blog.authorId as unknown as {
+      _id: unknown;
+      image?: string;
+    } | null;
+    if (author) author.image = staffImageUrl(author._id, author.image);
 
     // Fetch approved comments for this blog post
     const comments = await Comment.find({

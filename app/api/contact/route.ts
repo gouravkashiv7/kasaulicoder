@@ -7,7 +7,7 @@ import ContactRequest from "@/backend/models/ContactRequest";
 
 export async function POST(req: Request) {
   try {
-    if (!rateLimit(req, "contact", 5, 3600000)) {
+    if (!(await rateLimit(req, "contact", 5, 3600000))) {
       return NextResponse.json(
         { error: "Too many requests. Please try again later." },
         { status: 429 },
@@ -78,7 +78,7 @@ export async function POST(req: Request) {
       "unknown";
     const device = req.headers.get("user-agent") || "unknown";
 
-    const newRequest = await ContactRequest.create({
+    await ContactRequest.create({
       name,
       email,
       userType,
@@ -108,7 +108,7 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json(
-      { message: "Inquiry received successfully.", data: newRequest },
+      { message: "Inquiry received successfully." },
       { status: 201 },
     );
   } catch (error) {

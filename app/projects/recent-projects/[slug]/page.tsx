@@ -7,6 +7,11 @@ import ProjectDetail from "@/components/projects/ProjectDetail";
 // edited projects appear within a minute without hitting the DB per visit.
 export const revalidate = 60;
 
+// Needed for the cache above to apply to pages rendered on first visit
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata(props: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {

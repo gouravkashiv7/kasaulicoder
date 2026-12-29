@@ -134,7 +134,6 @@ export async function POST(req: Request) {
       counter++;
     }
 
-    console.log("Creating blog with Author ID:", session.id);
     const newBlog = await Blog.create({
       title,
       slug,
@@ -146,7 +145,6 @@ export async function POST(req: Request) {
       writtenBy: staff.name, // Save the official name from DB
       status: "inactive", // Always inactive by default for moderation
     });
-    console.log("New blog created. authorId in object:", newBlog.authorId);
 
     return NextResponse.json(
       {

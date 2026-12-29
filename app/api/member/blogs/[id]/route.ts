@@ -108,7 +108,6 @@ export async function PATCH(
     }
     if (content !== undefined) {
       const cleaned = stripParagraphTags(content);
-      console.log("Setting content. Length:", cleaned.length);
       blog.content = cleaned;
       blog.markModified("content");
     }
@@ -149,12 +148,6 @@ export async function PATCH(
 
     // Ensure authorId is set (for older blogs being edited)
     blog.authorId = session.id;
-
-    console.log("Saving blog updates for:", blog.title);
-    console.log(
-      "Updated content length:",
-      content?.length || blog.content.length,
-    );
 
     await blog.save();
 

@@ -46,6 +46,9 @@ const ProjectSchema: Schema = new Schema(
   { timestamps: true },
 );
 
+// Showcase lists: by status, featured first, then newest
+ProjectSchema.index({ status: 1, featured: -1, createdAt: -1 });
+
 // Prevent model recompilation in Next.js
 export default mongoose.models.Project ||
   mongoose.model<IProject>("Project", ProjectSchema);

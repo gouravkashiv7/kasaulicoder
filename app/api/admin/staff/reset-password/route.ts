@@ -18,7 +18,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Access denied" }, { status: 403 });
     }
 
-    if (!rateLimit(req, "staff-reset", 30, 3600000)) {
+    if (!(await rateLimit(req, "staff-reset", 30, 3600000))) {
       return NextResponse.json(
         { error: "Too many requests. Please try again later." },
         { status: 429 },
