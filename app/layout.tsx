@@ -67,14 +67,11 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
+  // Share titles, descriptions and X images come from each page's own metadata
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: baseUrl,
     siteName: "KasauliCoder",
-    title: "KasauliCoder | SaaS Solutions that Drive Growth",
-    description:
-      "SaaS and software product development: SaaS products, custom software, business automation, SEO, UI/UX and cloud infrastructure for businesses.",
     images: [
       {
         url: "/logowithbg.png",
@@ -86,11 +83,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "KasauliCoder | SaaS Solutions that Drive Growth",
-    description:
-      "SaaS and software product development: SaaS products, custom software, business automation, SEO, UI/UX and cloud infrastructure for businesses.",
     creator: "@kasaulicoder",
-    images: ["/logowithbg.png"],
   },
   robots: {
     index: true,

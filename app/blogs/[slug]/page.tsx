@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getBlogPage } from "@/backend/lib/blogs";
-import BlogContent from "@/components/blogs/BlogContent";
+import BlogContent, { type BlogType } from "@/components/blogs/BlogContent";
+
+const baseUrl = "https://www.kasaulicoder.com";
+
+const summaryOf = (blog: BlogType) =>
+  (blog.description || blog.tagline).slice(0, 160);
+const authorOf = (blog: BlogType) => blog.authorId?.name || blog.writtenBy;
 
 // Each post is rendered on first visit, then cached and re-read from the
 // database at most once a minute. Superadmins preview inactive posts at
@@ -26,10 +32,13 @@ export async function generateMetadata(props: {
 
   return {
     title: blog.title,
-    description: blog.tagline || blog.description?.substring(0, 160),
+    description: summaryOf(blog),
     openGraph: {
+      type: "article",
+      publishedTime: blog.createdAt,
+      authors: [authorOf(blog)],
       title: blog.title,
-      description: blog.tagline || blog.description?.substring(0, 160),
+      description: summaryOf(blog),
       images: blog.mainImageUrl ? [blog.mainImageUrl] : [],
     },
   };
@@ -42,11 +51,38 @@ export default async function BlogPostPage(props: {
   const page = await getBlogPage(params.slug);
   if (!page) notFound();
 
+  const { blog } = page;
+  const blogPostingJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: blog.title,
+    description: summaryOf(blog),
+    image: new URL(blog.mainImageUrl, baseUrl).href,
+    datePublished: blog.createdAt,
+    dateModified: blog.updatedAt,
+    author: { "@type": "Person", name: authorOf(blog) },
+    publisher: {
+      "@type": "Organization",
+      name: "KasauliCoder",
+      logo: { "@type": "ImageObject", url: `${baseUrl}/logo.png` },
+    },
+    mainEntityOfPage: `${baseUrl}/blogs/${blog.slug}`,
+  };
+
   return (
-    <BlogContent
-      slug={params.slug}
-      blog={page.blog}
-      initialComments={page.comments}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD with "<" escaped
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(blogPostingJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <BlogContent
+        slug={params.slug}
+        blog={blog}
+        initialComments={page.comments}
+      />
+    </>
   );
 }

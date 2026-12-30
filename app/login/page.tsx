@@ -1,7 +1,7 @@
 import LoginPage from "@/components/auth/LoginPage";
 
 export const metadata = {
-  title: "Login | KasauliCoder",
+  title: "Login",
   description: "Sign in to your KasauliCoder account.",
 };
 

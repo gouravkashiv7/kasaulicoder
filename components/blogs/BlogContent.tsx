@@ -35,6 +35,7 @@ export type BlogType = {
     designation?: string;
   };
   createdAt: string;
+  updatedAt: string;
 };
 
 const BlogContent = ({
