@@ -1,6 +1,7 @@
 import { cache } from "react";
 import connectDB from "@/backend/lib/db";
 import { staffImageUrl } from "@/backend/lib/staffImage";
+import { getPublicTeam } from "@/backend/lib/team";
 import Blog from "@/backend/models/Blog";
 import Comment from "@/backend/models/Comment";
 import "@/backend/models/Staff";
@@ -43,6 +44,10 @@ export const getBlogPage = cache(
         author.isActive === false
           ? undefined
           : staffImageUrl(author._id, author.image);
+      const team = await getPublicTeam();
+      plainBlog.authorId.profilePath = team.find(
+        (m) => m._id === String(author._id),
+      )?.profilePath;
     }
     return {
       blog: plainBlog,

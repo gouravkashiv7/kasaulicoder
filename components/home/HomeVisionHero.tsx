@@ -239,7 +239,7 @@ const HomeVisionHero = ({
                     ))}
                   </ul>
                   <Link
-                    href={`/services#${group.id}`}
+                    href={`/services/${group.id}`}
                     className={`${textLink} mt-auto text-sm`}
                   >
                     {group.title} in detail

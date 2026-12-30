@@ -6,6 +6,7 @@ import {
   primaryButton,
   SectionIntro,
   secondaryButton,
+  textLink,
 } from "@/components/ui/marketing";
 import { serviceGroups } from "@/lib/services";
 
@@ -105,6 +106,13 @@ export default function ServicesPage() {
                     >
                       Enquire about {group.title}
                     </Link>
+                    <p className="mt-5">
+                      <Link href={`/services/${group.id}`} className={textLink}>
+                        Full details
+                        <span className="sr-only">: {group.title}</span>
+                        <Icon name="arrow_forward" className="text-lg" />
+                      </Link>
+                    </p>
                   </div>
 
                   <div className="lg:col-span-7 grid sm:grid-cols-2 gap-8 lg:gap-10">

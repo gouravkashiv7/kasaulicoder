@@ -222,7 +222,16 @@ export default function ProjectDetail({
                         </div>
                         <div>
                           <p className="font-bold text-foreground">
-                            {member.name}
+                            {member.profilePath ? (
+                              <Link
+                                href={member.profilePath}
+                                className={textLink}
+                              >
+                                {member.name}
+                              </Link>
+                            ) : (
+                              member.name
+                            )}
                           </p>
                           {member.designation && (
                             <p className="text-sm text-foreground/60">
