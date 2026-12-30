@@ -3,6 +3,7 @@ import connectDB from "@/backend/lib/db";
 import { getPublicTeam } from "@/backend/lib/team";
 import Blog from "@/backend/models/Blog";
 import Project from "@/backend/models/Project";
+import { serviceGroups } from "@/lib/services";
 
 // Rebuilt at most once an hour so new and removed posts and projects show up
 // without a redeploy.
@@ -18,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
     "",
     "/services",
+    ...serviceGroups.map((group) => `/services/${group.id}`),
     "/projects",
     "/projects/recent-projects",
     "/projects/active-projects",

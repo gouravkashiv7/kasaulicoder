@@ -110,7 +110,7 @@ const AboutUs = ({
                       {group.summary}
                     </p>
                     <Link
-                      href={`/services#${group.id}`}
+                      href={`/services/${group.id}`}
                       className={`${textLink} text-sm`}
                     >
                       Service details

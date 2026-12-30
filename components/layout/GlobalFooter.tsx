@@ -73,7 +73,7 @@ const footerColumns = [
     title: "Services",
     links: serviceGroups.map((group) => ({
       label: group.title,
-      href: `/services#${group.id}`,
+      href: `/services/${group.id}`,
     })),
   },
   {
