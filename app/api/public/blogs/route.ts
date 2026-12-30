@@ -2,6 +2,7 @@ export const dynamic = "force-dynamic";
 
 import { NextResponse } from "next/server";
 import connectDB from "@/backend/lib/db";
+import { publishedBlogs } from "@/backend/lib/publishedBlogs";
 import { staffImageUrl } from "@/backend/lib/staffImage";
 import Blog from "@/backend/models/Blog";
 import "@/backend/models/Staff";
@@ -11,7 +12,7 @@ export async function GET() {
     await connectDB();
 
     // Only fetch active blogs for the public, sorted by newest
-    const blogs = await Blog.find({ status: "active" })
+    const blogs = await Blog.find(publishedBlogs())
       .sort({ createdAt: -1 })
       .select("-content")
       .populate("authorId", "name image")

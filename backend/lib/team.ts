@@ -1,5 +1,6 @@
 import { cache } from "react";
 import connectDB from "@/backend/lib/db";
+import { publishedBlogs } from "@/backend/lib/publishedBlogs";
 import { staffImageUrl } from "@/backend/lib/staffImage";
 import Blog from "@/backend/models/Blog";
 import Project from "@/backend/models/Project";
@@ -33,7 +34,7 @@ export const getPublicTeam = cache(async (): Promise<PublicTeamMember[]> => {
       .lean(),
     // Same rule as getShowcaseProjects: public projects have a screenshot
     Project.distinct("members", { "media.type": "image" }),
-    Blog.distinct("authorId", { status: "active" }),
+    Blog.distinct("authorId", publishedBlogs()),
   ]);
 
   const team = members.map((m) => ({

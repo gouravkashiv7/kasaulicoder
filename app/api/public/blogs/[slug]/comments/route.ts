@@ -2,6 +2,7 @@ import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { getServerSession } from "@/backend/lib/auth";
 import connectDB from "@/backend/lib/db";
+import { publishedBlogs } from "@/backend/lib/publishedBlogs";
 import { rateLimit } from "@/backend/lib/rateLimit";
 import Blog from "@/backend/models/Blog";
 import Comment from "@/backend/models/Comment";
@@ -65,7 +66,7 @@ export async function POST(
 
     await connectDB();
 
-    const blog = await Blog.findOne({ slug, status: "active" });
+    const blog = await Blog.findOne({ slug, ...publishedBlogs() });
 
     if (!blog) {
       return NextResponse.json(

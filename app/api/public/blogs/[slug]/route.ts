@@ -3,6 +3,7 @@ export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import { getServerSession } from "@/backend/lib/auth";
 import connectDB from "@/backend/lib/db";
+import { publishedBlogs } from "@/backend/lib/publishedBlogs";
 import { staffImageUrl } from "@/backend/lib/staffImage";
 import Blog from "@/backend/models/Blog";
 import Comment from "@/backend/models/Comment";
@@ -30,7 +31,7 @@ export async function GET(
 
     // Fetch the blog post
     const blog = await Blog.findOne(
-      canPreview ? { slug } : { slug, status: "active" },
+      canPreview ? { slug } : { slug, ...publishedBlogs() },
     )
       .populate("authorId", "name image designation roleDescription")
       .lean();

@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { publishedBlogs } from "@/backend/lib/publishedBlogs";
 import { getShowcaseProjects } from "@/backend/lib/showcase";
 import { getPublicTeam, type PublicTeamMember } from "@/backend/lib/team";
 import Blog from "@/backend/models/Blog";
@@ -20,7 +21,7 @@ export const getTeamProfile = cache(
 
     const [projects, articles] = await Promise.all([
       getShowcaseProjects({ memberId: member._id }),
-      Blog.find({ authorId: member._id, status: "active" })
+      Blog.find({ authorId: member._id, ...publishedBlogs() })
         .select("title slug createdAt")
         .sort({ createdAt: -1 })
         .lean(),

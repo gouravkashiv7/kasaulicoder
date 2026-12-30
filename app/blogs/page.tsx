@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import connectDB from "@/backend/lib/db";
+import { publishedBlogs } from "@/backend/lib/publishedBlogs";
 import { staffImageUrl } from "@/backend/lib/staffImage";
 import Blog from "@/backend/models/Blog";
 import "@/backend/models/Staff";
@@ -26,7 +27,7 @@ function readingMinutes(text?: string) {
 async function getPublicBlogs(): Promise<Article[]> {
   try {
     await connectDB();
-    const blogs = await Blog.find({ status: "active" })
+    const blogs = await Blog.find(publishedBlogs())
       .sort({ createdAt: -1 })
       .populate("authorId", "name image")
       .lean();

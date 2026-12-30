@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import connectDB from "@/backend/lib/db";
+import { publishedBlogs } from "@/backend/lib/publishedBlogs";
 import { getPublicTeam } from "@/backend/lib/team";
 import Blog from "@/backend/models/Blog";
 import Project from "@/backend/models/Project";
@@ -62,7 +63,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   // Dynamic Blog Routes
-  const blogs = await Blog.find({ status: "active" }, "slug updatedAt");
+  const blogs = await Blog.find(publishedBlogs(), "slug updatedAt");
   const blogRoutes = blogs.map((b) => ({
     url: `${baseUrl}/blogs/${b.slug}`,
     lastModified: b.updatedAt || lastModified,

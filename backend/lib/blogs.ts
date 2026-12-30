@@ -1,5 +1,6 @@
 import { cache } from "react";
 import connectDB from "@/backend/lib/db";
+import { publishedBlogs } from "@/backend/lib/publishedBlogs";
 import { staffImageUrl } from "@/backend/lib/staffImage";
 import { getPublicTeam } from "@/backend/lib/team";
 import Blog from "@/backend/models/Blog";
@@ -17,7 +18,7 @@ export const getBlogPage = cache(
   ): Promise<{ blog: BlogType; comments: CommentType[] } | null> => {
     await connectDB();
     const blog = await Blog.findOne(
-      includeInactive ? { slug } : { slug, status: "active" },
+      includeInactive ? { slug } : { slug, ...publishedBlogs() },
     )
       .populate("authorId", "name image designation roleDescription isActive")
       .lean();
