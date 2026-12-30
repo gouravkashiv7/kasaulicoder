@@ -9,6 +9,7 @@ const AdminBlogManagement = () => {
   const [blogs, setBlogs] = useState<Blog[]>([]);
   const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
+  const [error, setError] = useState("");
 
   const fetchBlogs = useCallback(async () => {
     try {
@@ -31,6 +32,7 @@ const AdminBlogManagement = () => {
   const toggleStatus = async (blogId: string, currentStatus: string) => {
     const newStatus = currentStatus === "active" ? "inactive" : "active";
     setUpdatingId(blogId);
+    setError("");
 
     try {
       const res = await fetch(`/api/admin/blogs/${blogId}`, {
@@ -46,10 +48,12 @@ const AdminBlogManagement = () => {
           ),
         );
       } else {
-        console.error("Failed to update blog status");
+        const data = await res.json();
+        setError(data.error || "Failed to update blog status");
       }
     } catch (err) {
       console.error("Error updating blog status:", err);
+      setError("Failed to update blog status");
     } finally {
       setUpdatingId(null);
     }
@@ -73,6 +77,15 @@ const AdminBlogManagement = () => {
           Review and publish posts drafted by the team.
         </p>
       </div>
+
+      {error && (
+        <div
+          role="alert"
+          className="bg-rose-500/10 border border-rose-500/20 text-rose-500 p-3 rounded-xl text-sm font-bold"
+        >
+          {error}
+        </div>
+      )}
 
       <div className="bg-background/40 border border-foreground/10 rounded-2xl overflow-hidden">
         <div className="overflow-x-auto">

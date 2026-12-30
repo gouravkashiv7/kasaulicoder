@@ -7,6 +7,7 @@ import type React from "react";
 import type { ComponentProps } from "react";
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import GlobalFooter from "@/components/layout/GlobalFooter";
 import { BackgroundPaths } from "@/components/ui/background-paths";
 import { canOptimizeImage } from "@/lib/imageHosts";
@@ -192,7 +193,13 @@ const BlogContent = ({
             <div className="prose prose-invert prose-lg max-w-none prose-headings:text-foreground prose-headings:font-black prose-p:text-foreground/80 prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-img:rounded-2xl prose-strong:text-foreground prose-code:text-primary">
               {jsxSource ? (
                 <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
                   components={{
+                    table: ({ node, ...props }) => (
+                      <div className="overflow-x-auto">
+                        <table {...props} />
+                      </div>
+                    ),
                     img: ({ node, ...props }) => <SafeImage {...props} />,
                     p: ({ node, ...props }) => (
                       <div

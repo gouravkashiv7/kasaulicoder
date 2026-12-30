@@ -8,6 +8,7 @@ import type React from "react";
 import type { ComponentProps } from "react";
 import { useCallback, useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { useDirectorBadges } from "@/components/admin/director/useDirectorBadges";
 import SocialMediaModal from "@/components/admin/modals/SocialMediaModal";
 import type {
@@ -106,6 +107,28 @@ const SafeImage = ({
     />
   );
 };
+
+// Posts are rendered as Markdown, and lib/blogMarkup.ts blocks HTML and JSX.
+const BLOG_PROMPT = `Write a blog post for KasauliCoder, a small software company that builds products, websites and automation for founders and small businesses.
+
+FORMAT:
+- Output plain Markdown only. No HTML, no JSX, no frontmatter.
+- Do not repeat the post title. Start with a short introduction, then use ## for sections and ### for subsections.
+- Use - for lists, > for quotes and Markdown tables where they help.
+- Put any code sample inside a fenced code block.
+- Do not add image placeholders or an author section.
+
+WRITING:
+- Plain English and short paragraphs. Explain technical terms the first time you use them.
+- Answer one real question a founder or business owner would ask.
+- Do not invent facts, statistics, clients, testimonials or results.
+- Do not promise search rankings, revenue or growth.
+- End with one clear next step.
+
+TOPIC:
+[Describe the topic, who it is for, and any real details to include]
+
+Output only the Markdown content.`;
 
 const BlogEditorSection = ({
   user,
@@ -523,7 +546,7 @@ const BlogEditorSection = ({
                     </span>
                   </div>
                   <p className="text-[10px] font-black uppercase tracking-widest text-foreground/40">
-                    {previewMode ? "Visual Canvas" : "Blog Blueprint (MDX/JSX)"}
+                    {previewMode ? "Visual Canvas" : "Blog Content (Markdown)"}
                   </p>
                 </div>
 
@@ -594,295 +617,12 @@ const BlogEditorSection = ({
 
                       <div className="bg-background/50 backdrop-blur-md rounded-2xl p-5 border border-primary/10 relative">
                         <pre className="text-[11px] font-mono text-foreground/70 leading-relaxed whitespace-pre-wrap select-all max-h-64 overflow-y-auto custom-scrollbar">
-                          {`You are a senior React 19, Next.js 16, TailwindCSS v4, Framer Motion, and MDX expert.
-
-Generate a premium SaaS blog post in PURE MDX format.
-
-BRAND:
-Kasauli Coder
-
-TONE:
-Professional, futuristic, expert, high-aesthetic, modern SaaS company.
-
-AUDIENCE:
-• Business owners
-• Startup founders
-• Tech decision-makers
-• College students learning development, SEO, automation, and modern tech
-
-STRICT OUTPUT RULES:
-
-1. Output MUST be valid MDX.
-2. NO imports.
-3. NO exports.
-4. NO frontmatter.
-5. No author section.
-6. No commentary.
-7. No explanations outside the blog.
-8. DO NOT wrap any block element inside <p>.
-9. NEVER place:
-   - <motion.div> inside <p>
-   - <ul> inside <p>
-   - <h2>/<h3> inside <p>
-10. Use standard Markdown paragraph breaks (double newlines).
-11. NEVER use manual <p> tags or wrap block elements in them.
-12. Avoid dynamic JS expressions that may cause hydration mismatch.
-13. Do not use Date, Math.random, window, or conditional rendering.
-14. No client-only logic.
-15. No forms.
-16. No buttons.
-17. No inline styles.
-18. Do NOT use <div>. Only <motion.div> for containers.
-19. Must not cause hydration errors in Next.js App Router.
-
-ALLOWED ELEMENTS (BLOCK ONLY):
-
-- <h2>
-- <h3>
-- <p>
-- <ul>
-- <li>
-- <blockquote>
-- <Image />
-- <Link />
-- <motion.div>
-
-NO INLINE ELEMENTS:
-• No <span>
-• No nested inline wrappers
-
-THEME SYSTEM (MANDATORY):
-
-This project uses CSS variables mapped in Tailwind:
-
-- bg-background
-- text-foreground
-- text-primary
-- text-secondary
-- bg-card
-- bg-glass
-- border-glass-border
-
-You MUST:
-• Use ONLY these theme-based classes.
-• DO NOT hardcode any color (no hex codes, no text-cyan-500, etc.).
-• Use text-primary instead of #06d6e0.
-• Use text-secondary instead of #351ff4.
-• Use bg-card or bg-glass instead of fixed backgrounds.
-• Ensure compatibility with all themes (light, brand, dark-violet).
-
-DESIGN SYSTEM:
-
-• Main wrapper: max-w-4xl mx-auto space-y-12 px-6 py-16
-• Headings: tracking-tight
-• Paragraphs: leading-relaxed text-foreground/80
-• Cards: bg-card border border-glass-border rounded-xl p-8
-• Glass panels: bg-glass border border-glass-border rounded-xl p-8
-• Maintain strong visual hierarchy.
-• Avoid excessive nesting.
-
-FRAMER MOTION RULES:
-
-• Every major section must be wrapped in <motion.div>.
-• Use this animation pattern only:
-
-initial={{ opacity: 0, y: 40 }}
-whileInView={{ opacity: 1, y: 0 }}
-transition={{ duration: 0.6 }}
-viewport={{ once: true }}
-
-• Use subtle hover animation for cards only.
-• No complex animation logic.
-• No AnimatePresence unless strictly necessary.
-
-IMAGE RULES:
-
-When using <Image />:
-• Must include width and height.
-• Use className="rounded-xl border border-glass-border"
-• Use meaningful SaaS-related alt text.
-• Do not dynamically generate image paths.
-
-CONTENT STRUCTURE (REQUIRED):
-
-1. Hero Section
-2. The Problem (for businesses + students)
-3. The Modern SaaS Solution
-4. Technical Edge (Next.js, SEO, Automation, Infrastructure)
-5. Why This Matters for Students
-6. Future of Scalable Digital Businesses
-7. Closing Insight (Vision-driven ending)
-
-WRITING STYLE:
-• Clear
-• Confident
-• Educational
-• Inspiring
-• Minimal fluff
-• Premium tone
-
-Make it feel like a modern SaaS blog from a company that builds:
-
-• Scalable web systems
-• SEO-driven platforms
-• Automation pipelines
-• Secure cloud infrastructure
-• Futuristic UI experiences
-
-Ensure:
-• No hydration mismatch
-• No invalid HTML nesting
-• Fully MDX compatible
-• Consistent design across all blogs
-
-Output ONLY the MDX content.`}
+                          {BLOG_PROMPT}
                         </pre>
                         <button
                           type="button"
                           onClick={() => {
-                            const text = `You are a senior React 19, Next.js 16, TailwindCSS v4, Framer Motion, and MDX expert.
-
-Generate a premium SaaS blog post in PURE MDX format.
-
-BRAND:
-Kasauli Coder
-
-TONE:
-Professional, futuristic, expert, high-aesthetic, modern SaaS company.
-
-AUDIENCE:
-• Business owners
-• Startup founders
-• Tech decision-makers
-• College students learning development, SEO, automation, and modern tech
-
-STRICT OUTPUT RULES:
-
-1. Output MUST be valid MDX.
-2. NO imports.
-3. NO exports.
-4. NO frontmatter.
-5. No author section.
-6. No commentary.
-7. No explanations outside the blog.
-8. DO NOT wrap any block element inside <p>.
-9. NEVER place:
-   - <motion.div> inside <p>
-   - <ul> inside <p>
-   - <h2>/<h3> inside <p>
-10. Use standard Markdown paragraph breaks (double newlines).
-11. NEVER use manual <p> tags or wrap block elements in them.
-12. Avoid dynamic JS expressions that may cause hydration mismatch.
-13. Do not use Date, Math.random, window, or conditional rendering.
-14. No client-only logic.
-15. No forms.
-16. No buttons.
-17. No inline styles.
-18. Do NOT use <div>. Only <motion.div> for containers.
-19. Must not cause hydration errors in Next.js App Router.
-
-ALLOWED ELEMENTS (BLOCK ONLY):
-
-- <h2>
-- <h3>
-- <p>
-- <ul>
-- <li>
-- <blockquote>
-- <Image />
-- <Link />
-- <motion.div>
-
-NO INLINE ELEMENTS:
-• No <span>
-• No nested inline wrappers
-
-THEME SYSTEM (MANDATORY):
-
-This project uses CSS variables mapped in Tailwind:
-
-- bg-background
-- text-foreground
-- text-primary
-- text-secondary
-- bg-card
-- bg-glass
-- border-glass-border
-
-You MUST:
-• Use ONLY these theme-based classes.
-• DO NOT hardcode any color (no hex codes, no text-cyan-500, etc.).
-• Use text-primary instead of #06d6e0.
-• Use text-secondary instead of #351ff4.
-• Use bg-card or bg-glass instead of fixed backgrounds.
-• Ensure compatibility with all themes (light, brand, dark-violet).
-
-DESIGN SYSTEM:
-
-• Main wrapper: max-w-4xl mx-auto space-y-12 px-6 py-16
-• Headings: tracking-tight
-• Paragraphs: leading-relaxed text-foreground/80
-• Cards: bg-card border border-glass-border rounded-xl p-8
-• Glass panels: bg-glass border border-glass-border rounded-xl p-8
-• Maintain strong visual hierarchy.
-• Avoid excessive nesting.
-
-FRAMER MOTION RULES:
-
-• Every major section must be wrapped in <motion.div>.
-• Use this animation pattern only:
-
-initial={{ opacity: 0, y: 40 }}
-whileInView={{ opacity: 1, y: 0 }}
-transition={{ duration: 0.6 }}
-viewport={{ once: true }}
-
-• Use subtle hover animation for cards only.
-• No complex animation logic.
-• No AnimatePresence unless strictly necessary.
-
-IMAGE RULES:
-
-When using <Image />:
-• Must include width and height.
-• Use className="rounded-xl border border-glass-border"
-• Use meaningful SaaS-related alt text.
-• Do not dynamically generate image paths.
-
-CONTENT STRUCTURE (REQUIRED):
-
-1. Hero Section
-2. The Problem (for businesses + students)
-3. The Modern SaaS Solution
-4. Technical Edge (Next.js, SEO, Automation, Infrastructure)
-5. Why This Matters for Students
-6. Future of Scalable Digital Businesses
-7. Closing Insight (Vision-driven ending)
-
-WRITING STYLE:
-• Clear
-• Confident
-• Educational
-• Inspiring
-• Minimal fluff
-• Premium tone
-
-Make it feel like a modern SaaS blog from a company that builds:
-
-• Scalable web systems
-• SEO-driven platforms
-• Automation pipelines
-• Secure cloud infrastructure
-• Futuristic UI experiences
-
-Ensure:
-• No hydration mismatch
-• No invalid HTML nesting
-• Fully MDX compatible
-• Consistent design across all blogs
-
-Output ONLY the MDX content.`;
-                            copyToClipboard(text);
+                            copyToClipboard(BLOG_PROMPT);
                           }}
                           className="absolute top-3 right-8 bg-primary/10 hover:bg-primary text-primary hover:text-primary-content p-2 rounded-xl transition-all"
                           title="Copy Prompt"
@@ -911,7 +651,13 @@ Output ONLY the MDX content.`;
                   <div className="prose prose-invert prose-lg max-w-none prose-headings:tracking-tighter prose-headings:font-black prose-p:leading-relaxed relative z-10">
                     {mdxSource ? (
                       <ReactMarkdown
+                        remarkPlugins={[remarkGfm]}
                         components={{
+                          table: ({ node, ...props }) => (
+                            <div className="overflow-x-auto">
+                              <table {...props} />
+                            </div>
+                          ),
                           img: ({ node, ...props }) => <SafeImage {...props} />,
                           p: ({ node, ...props }) => (
                             <div className="leading-relaxed mb-4" {...props} />
@@ -952,11 +698,11 @@ Output ONLY the MDX content.`;
                     }
                     className="relative w-full bg-foreground/5 border border-foreground/10 rounded-3xl px-6 py-6 focus:border-primary outline-none transition-all text-sm font-mono leading-relaxed min-h-125"
                     required
-                    placeholder="Start building with AI JSX code or standard Markdown..."
+                    placeholder="Write your post in Markdown..."
                   />
                   <div className="absolute top-4 right-4 flex items-center gap-2 opacity-30 group-hover:opacity-100 transition-opacity">
                     <span className="text-[10px] font-black uppercase tracking-widest text-foreground/40 px-3 py-1 bg-background/50 rounded-lg border border-foreground/5 backdrop-blur-md">
-                      JSX Editor
+                      Markdown Editor
                     </span>
                   </div>
                 </div>

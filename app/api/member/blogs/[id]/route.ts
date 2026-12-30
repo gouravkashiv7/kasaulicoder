@@ -5,6 +5,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "@/backend/lib/auth";
 import connectDB from "@/backend/lib/db";
 import Blog from "@/backend/models/Blog";
+import { findUnsupportedMarkup } from "@/lib/blogMarkup";
 
 export async function PATCH(
   req: Request,
@@ -141,6 +142,16 @@ export async function PATCH(
     // themselves, so their edits stay live.
     if (staff.role !== "superadmin") {
       blog.status = "inactive";
+    }
+
+    if (blog.status === "active") {
+      const problems = findUnsupportedMarkup(blog.content);
+      if (problems.length > 0) {
+        return NextResponse.json(
+          { error: `Not saved. ${problems.join(" ")}` },
+          { status: 400 },
+        );
+      }
     }
 
     // Always use the official name from DB
