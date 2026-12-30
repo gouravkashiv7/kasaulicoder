@@ -4,12 +4,12 @@ Status: DRAFT for Gourav's review. Not published. Pairs with [the-retreat-cottag
 
 ## Notes (not part of the page)
 
-**Confirm before publishing**
+**Confirmed by Gourav, 30 December 2026**
 
-1. Engagement: same answer as The Retreat Cottage.
-2. Which travel sites are connected today? The code mentions Goibibo and MakeMyTrip. The text says "travel sites" until you confirm the names.
-3. Is the scheduled calendar import running? The function exists, but its schedule is not in the repository, so the text does not say how often it runs.
-4. Anything staff say has become easier. Ask before quoting anyone.
+- It is a family property, and the page says so.
+- Connected travel sites: MakeMyTrip and Goibibo.
+
+**Still open:** whether the scheduled calendar import is running. Its schedule is not in the repository, so the text does not say how often it runs.
 
 **Where each statement comes from** (public repository `gouravkashiv7/the-retreat-operations-manager`, commit `1b67d70`)
 
@@ -28,11 +28,13 @@ Status: DRAFT for Gourav's review. Not published. Pairs with [the-retreat-cottag
 ## Text to paste
 
 ```text
+Engagement: Built for a family property. The cottage belongs to the family of our co-founder, Gourav Kashiv.
+
 Who needed it:
 The staff of The Retreat Cottage, a small place to stay near Kasauli. They look after bookings, arrivals, rooms and meals.
 
 How it worked before:
-Bookings came from the property's own site and from travel sites. Staff tracked availability, guests and meal orders by hand.
+Bookings came from the property's own site and from MakeMyTrip and Goibibo. Staff tracked availability, guests and meal orders by hand.
 
 What we had to work with:
 The travel sites offered calendar feeds and nothing more. A feed says which dates are taken. It does not send a message the moment something changes, and each site writes its feed a little differently.

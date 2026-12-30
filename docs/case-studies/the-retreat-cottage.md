@@ -4,11 +4,13 @@ Status: DRAFT for Gourav's review. Not published. Pairs with [the-retreat-operat
 
 ## Notes (not part of the page)
 
-**Confirm before publishing**
+**Confirmed by Gourav, 30 December 2026**
 
-1. Engagement: was this a client project or your own product? Add the line at the top once decided. If the property belongs to family, say so on the page.
-2. Were there other reasons for asking guests to send a request instead of paying online? The code shows the choice, not the reason, so the text gives none.
-3. Any result the owner can confirm, such as the share of stays now booked directly. Without one, "What changed" stays as it is.
+- It is a family property, and the page says so.
+- Connected travel sites: MakeMyTrip and Goibibo.
+- Booking requests from the site arrive by email often. There is no count, so the text gives no number.
+
+**Still open:** why guests send a request instead of paying online. The code shows the choice, not the reason, so the text gives none.
 
 **Where each statement comes from** (public repository `gouravkashiv7/the-retreat-cottage`, commit `a4e4673`)
 
@@ -29,6 +31,8 @@ Status: DRAFT for Gourav's review. Not published. Pairs with [the-retreat-operat
 ## Text to paste
 
 ```text
+Engagement: Built for a family property. The cottage belongs to the family of our co-founder, Gourav Kashiv.
+
 Who needed it:
 The Retreat Cottage is a small place to stay near Kasauli. Guests can book a single room or cabin, a whole floor, or the entire villa.
 
@@ -36,7 +40,7 @@ How it worked before:
 The property relied on third-party listings. It had no site of its own where a guest could check dates and ask for a stay directly.
 
 What we had to work with:
-Bookings would keep coming from other travel sites. Those sites share availability only as calendar feeds, which are simple lists of taken dates. Staff also needed to manage every stay in a separate app.
+Bookings would keep coming from MakeMyTrip and Goibibo. Those sites share availability only as calendar feeds, which are simple lists of taken dates. Staff also needed to manage every stay in a separate app.
 
 What we recommended and why:
 We recommended one shared set of booking records for the guest website and the staff app. With two copies, someone has to keep them matching. With one, a booking confirmed by staff is the same record the website reads.
@@ -57,7 +61,7 @@ What we left out:
 Guests do not pay on the website. They send a request, and staff record payments in their own app.
 
 What changed:
-The site is live at retreatcottage.in and takes stay requests directly. Staff manage those requests in The Retreat Operations Manager, which has its own page among our projects.
+The site is live at retreatcottage.in, and booking requests from it now arrive regularly by email. Staff manage those requests in The Retreat Operations Manager, which has its own page among our projects.
 
 What we learned:
 Showing the right dates on a calendar is only half the job. The dates need checking again when the request arrives, because something may have changed while the guest was filling in the form.
