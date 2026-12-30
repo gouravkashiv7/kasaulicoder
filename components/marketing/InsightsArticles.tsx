@@ -49,10 +49,11 @@ const InsightsArticles = ({ articles }: { articles: Article[] }) => {
               animate={{ opacity: 1, y: 0 }}
               className="text-center mb-12"
             >
-              <h1 className="text-5xl md:text-8xl font-black mb-6 tracking-tighter">
-                INSIGHTS
-                <br />
-                <span className="text-primary italic">FROM THE EDGE</span>
+              <h1 className="text-4xl md:text-6xl font-black mb-6 tracking-tighter text-balance max-w-4xl mx-auto">
+                Practical guides for{" "}
+                <span className="text-primary">
+                  building and running software
+                </span>
               </h1>
               <p className="text-foreground/60 text-xl max-w-2xl mx-auto mb-10">
                 Articles on software development, SaaS, SEO and digital products

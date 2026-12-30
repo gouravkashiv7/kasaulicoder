@@ -24,6 +24,12 @@ const AnoAI = dynamic(
   { ssr: false },
 );
 
+const heroFacts = [
+  { label: "Live projects you can open", href: "/projects" },
+  { label: "Starting prices published", href: "/pricing" },
+  { label: "A named team", href: "/about" },
+];
+
 const businessHelp = [
   {
     need: "A product or internal system built",
@@ -158,39 +164,45 @@ const HomeVisionHero = ({
             </motion.p>
             <motion.h1
               variants={heroItem}
-              className="font-display text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight leading-[0.98] text-balance text-foreground mb-8"
+              className="font-display text-[2.75rem] sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.02] text-balance text-foreground mb-8"
             >
-              SaaS Solutions that{" "}
+              Software built around the{" "}
               <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary">
-                Drive Growth
+                people who use it
               </span>
             </motion.h1>
             <motion.p
               variants={heroItem}
               className="text-lg sm:text-xl text-foreground/80 leading-relaxed max-w-2xl mx-auto mb-10 text-pretty"
             >
-              We design and develop SaaS products, custom software, and modern
-              digital solutions. From business automation and SEO to cloud
-              infrastructure, we help businesses build and improve their digital
-              presence.
+              We help founders and small businesses turn ideas, manual processes
+              and everyday problems into practical software. We explain what is
+              worth building, what it will cost and what can wait.
             </motion.p>
             <motion.div
               variants={heroItem}
               className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-sm sm:max-w-none mx-auto"
             >
               <Link href="/contact" className={primaryButton}>
-                Discuss a Project
+                Discuss Your Project
               </Link>
-              <Link href="/services" className={secondaryButton}>
-                Explore Our Services
-              </Link>
-            </motion.div>
-            <motion.div variants={heroItem} className="mt-7">
-              <Link href="/projects" className={textLink}>
-                View Our Projects
-                <Icon name="arrow_forward" className="text-lg" />
+              <Link href="/projects" className={secondaryButton}>
+                Explore Our Work
               </Link>
             </motion.div>
+            <motion.ul
+              variants={heroItem}
+              className="flex flex-col sm:flex-row items-center justify-center gap-x-8 gap-y-3 mt-9"
+            >
+              {heroFacts.map((fact) => (
+                <li key={fact.href}>
+                  <Link href={fact.href} className={`${textLink} text-sm`}>
+                    <Icon name="check" className="text-lg" />
+                    {fact.label}
+                  </Link>
+                </li>
+              ))}
+            </motion.ul>
           </motion.div>
         </section>
 
