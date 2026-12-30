@@ -41,6 +41,15 @@ test("still flags markup that follows a code sample", () => {
   );
 });
 
+test("reads code samples inside list items like the renderer does", () => {
+  for (const marker of ["-", "1."]) {
+    const pad = " ".repeat(marker.length + 1);
+    const sample = `${marker} \`\`\`html\n${pad}<div>\n${pad}\`\`\`\n\nafter`;
+    assert.deepEqual(findUnsupportedMarkup(sample), [], sample);
+    assert.equal(findUnsupportedMarkup(`${sample}\n\n<section>`).length, 1);
+  }
+});
+
 test("every draft in docs/blog-drafts can be published as written", () => {
   const dir = new URL("../../../docs/blog-drafts/", import.meta.url);
   const drafts = readdirSync(dir).filter((f) => /^\d+-.*\.md$/.test(f));

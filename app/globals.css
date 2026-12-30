@@ -363,6 +363,18 @@ body {
   --tw-prose-quote-borders: var(--primary);
   --tw-prose-captions: var(--foreground);
   --tw-prose-code: var(--primary);
+  --tw-prose-pre-code: var(--foreground);
+  --tw-prose-pre-bg: color-mix(
+    in oklab,
+    var(--foreground) 8%,
+    var(--background)
+  );
   --tw-prose-th-borders: var(--glass-border);
   --tw-prose-td-borders: var(--glass-border);
+}
+
+/* Checklists already show a box, so drop the bullet */
+.prose .contains-task-list {
+  list-style: none;
+  padding-left: 0;
 }

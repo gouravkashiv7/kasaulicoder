@@ -72,7 +72,7 @@ Most of the cost is **people's time**: the hours of the people who plan, design,
 | **3. Build** | The developers write the code and connect the pieces. | This is usually the biggest block of time. |
 | **4. Testing** | We try to break it before your users do. | Fixing a bug before launch is cheaper than after. |
 | **5. Launch and hosting** | Putting it online, on servers that stay up. | Servers and tools have running costs. |
-| **6. Care after launch** | Updates, security fixes, backups, small changes. | Software is not "done" on launch day. |
+| **6. Care after launch** | Updates, security fixes, monitoring, small changes. | Software is not "done" on launch day. |
 
 ## What pushes the cost up, and what keeps it down
 

@@ -153,7 +153,7 @@ Posts 5 to 16 below have no date. They are ideas to pick from once the project-b
 **15. A Fair Deal: How We Structure Engagements So Everyone Wins**
 - Slug: `fair-software-engagements`
 - Pillar: Win-win.
-- Outline: clear scope, milestone reviews, you own your code and data, plain-language contracts, what happens if plans change. Link /terms.
+- Outline: clear scope, milestone reviews, your data is yours and you own the code once the final payment clears, plain-language contracts, what happens if plans change. Link /terms.
 - CTA: /terms, /pricing
 
 **16. What We Learned: A Look Back at Our First Season of Posts and Projects**
@@ -164,7 +164,7 @@ Posts 5 to 16 below have no date. They are ideas to pick from once the project-b
 
 ### Added 25 Nov 2026: trending SEO series
 
-Three extra posts on what is being searched for now: AI answers in Google, llms.txt, and "GEO". They are not tied to a Monday slot and are best published together, because they link to each other. Drafts and covers are ready for review in `docs/blog-drafts/` and `public/blog-covers/`.
+Three extra posts on what is being searched for now: AI answers in Google, llms.txt, and "GEO". Publish them together, because they link to each other (see the publishing order above). Drafts and covers are ready for review in `docs/blog-drafts/` and `public/blog-covers/`.
 
 **17. How to Show Up in Google's AI Answers: What Google Itself Says**
 - Slug: `how-to-show-up-in-google-ai-answers`

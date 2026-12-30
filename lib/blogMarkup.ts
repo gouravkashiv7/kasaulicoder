@@ -1,7 +1,7 @@
 // Articles are rendered as Markdown, so HTML, JSX and editor notes would
 // reach readers as raw text. Code samples may contain anything.
 const FENCED_CODE =
-  /^[ \t>]*(`{3,}|~{3,})[^`\n]*\n[\s\S]*?(?:^[ \t>]*\1[`~]*[ \t]*$|$(?![\s\S]))/gm;
+  /^[ \t>]*(?:(?:[-*+]|\d+[.)])[ \t]+)?(`{3,}|~{3,})[^`\n]*\n[\s\S]*?(?:^[ \t>]*\1[`~]*[ \t]*$|$(?![\s\S]))/gm;
 const INLINE_CODE = /(?<!`)(`+)(?!`)(?:(?!\n\s*\n)[\s\S])*?(?<!`)\1(?!`)/g;
 
 const checks: { pattern: RegExp; problem: string }[] = [
