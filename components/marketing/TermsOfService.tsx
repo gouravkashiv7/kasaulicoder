@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import GlobalFooter from "@/components/layout/GlobalFooter";
+import { company } from "@/lib/company";
 
 const TermsOfService = () => {
   return (
@@ -86,6 +87,36 @@ const TermsOfService = () => {
                 property of others.
               </p>
             </section>
+
+            {company.governingLaw && (
+              <section>
+                <h2 className="text-2xl font-black mb-4 tracking-tight">
+                  6. Governing Law
+                </h2>
+                <p className="leading-relaxed">
+                  These terms are governed by {company.governingLaw}.
+                </p>
+              </section>
+            )}
+
+            {company.email && (
+              <section>
+                <h2 className="text-2xl font-black mb-4 tracking-tight">
+                  {company.governingLaw ? 7 : 6}. Contact
+                </h2>
+                <p className="leading-relaxed">
+                  Questions about these terms can be sent to{" "}
+                  {company.legalName ?? "KasauliCoder"} at{" "}
+                  <a
+                    href={`mailto:${company.email}`}
+                    className="text-primary font-bold hover:underline"
+                  >
+                    {company.email}
+                  </a>
+                  .
+                </p>
+              </section>
+            )}
           </motion.div>
         </div>
       </main>

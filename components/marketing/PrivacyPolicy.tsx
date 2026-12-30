@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import GlobalFooter from "@/components/layout/GlobalFooter";
+import { company } from "@/lib/company";
 
 const PrivacyPolicy = () => {
   return (
@@ -36,6 +37,13 @@ const PrivacyPolicy = () => {
                 <h2 className="text-xl font-bold">Data Collection</h2>
               </div>
               <div className="md:col-span-2 space-y-4">
+                {company.legalName && (
+                  <p>
+                    {company.legalName}
+                    {company.address && `, ${company.address},`} is responsible
+                    for the information collected through this website.
+                  </p>
+                )}
                 <p>
                   We collect information you provide directly to us when you
                   contact us or use an account on this website. This may include
@@ -98,7 +106,20 @@ const PrivacyPolicy = () => {
               <p className="mb-6 relative z-10">
                 You have the right to access, correct, or delete your personal
                 information at any time. If you wish to exercise these rights,
-                please contact us.
+                please contact us
+                {company.email && (
+                  <>
+                    {" "}
+                    at{" "}
+                    <a
+                      href={`mailto:${company.email}`}
+                      className="text-primary font-bold hover:underline"
+                    >
+                      {company.email}
+                    </a>
+                  </>
+                )}
+                .
               </p>
               <Link
                 href="/contact"

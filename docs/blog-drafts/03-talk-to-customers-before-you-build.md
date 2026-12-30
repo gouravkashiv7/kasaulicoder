@@ -44,8 +44,6 @@ Searched "customer discovery interview questions before building a product" and 
 
 ## Post content (paste this into the `content` field)
 
-# Talk to Your Customers Before You Write a Line of Code
-
 Here is a mistake we see often. A founder has a good idea. They spend three months and a lot of money building it. They launch. Almost nobody uses it.
 
 The code was fine. The idea was fine. The problem was that nobody had asked the people it was built for.
@@ -71,8 +69,6 @@ People say kind things about ideas. "That sounds great!" "I would definitely use
 A **real problem** looks different. The person can tell you about the last time it happened. They have already tried to fix it. It costs them time, money or customers. They will give you something real, such as their time, an introduction, or a deposit.
 
 > *Imagine a homestay owner in a hill town who takes every booking over WhatsApp. If you ask, "Would you use a booking app?", they will probably say "sure". If you ask, "Tell me about the last time you got a double booking," you may hear about a stressful weekend, an angry guest and a refund. The second answer is the one worth building on.*
-
-[Image: a founder and a shop owner talking over tea, with a notebook open on the table. Alt text: A founder listening to a small business owner and taking notes.]
 
 ## Step 1: Find ten people (even if you know nobody)
 

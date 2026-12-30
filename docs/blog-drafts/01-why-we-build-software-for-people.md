@@ -36,9 +36,9 @@ Searched "customer-centric software development approach" and read the top three
 2. The post uses no statistics, no client names and no testimonials. The two examples are labelled as imagined.
 
 **Claims about us (all confirmed true by Gourav, 2026-10-31):**
-- We scope each project individually and send a proposal instead of selling fixed packages.
+- We publish starting prices, then scope each project and send a written quote before any work begins. (Updated 2026-12-30 to match /pricing.)
 - We write down what is in and out of scope before work starts.
-- Clients own their code and data.
+- Clients own their code once the final payment clears, and their data throughout.
 - Clients are not locked into us; we hand over documentation.
 - We turn down work we think would hurt the people who use it.
 - We are a small team based in Kasauli, Himachal Pradesh, and we work with clients anywhere.
@@ -46,8 +46,6 @@ Searched "customer-centric software development approach" and read the top three
 ---
 
 ## Post content (paste this into the `content` field)
-
-# Why We Build Software for People, Not Just for Clients
 
 A client can sign off on a project that is finished, on time, and still no good to the people who have to use it.
 
@@ -76,8 +74,6 @@ Often these two groups want different things. Here is a simple, **imagined** exa
 
 A good project works for both groups. If we have to choose, we ask a simple question: **who will be harmed if we get this wrong?** Usually, it is the person with the least say in the room.
 
-[Image: a clinic receptionist and an older patient using a booking screen together. Alt text: A receptionist helping an older patient book an appointment on a tablet.]
-
 ## Our four principles
 
 ### 1. Start with the problem, not the technology
@@ -86,7 +82,7 @@ We do not begin with "which framework should we use?" We begin with "what is mak
 
 ### 2. Be honest about scope, cost and limits
 
-We scope each project individually and send a proposal. We do not sell fixed packages that hide what you are really getting. We write down what is in and what is out. If something will not work, or will cost more than it is worth, you will hear it from us early.
+We publish starting prices, then scope each project and send a written quote before any work begins. We write down what is in and what is out. If something will not work, or will cost more than it is worth, you will hear it from us early.
 
 We also do not promise results nobody can control. For example, no honest team can promise you the number one spot on Google.
 
@@ -100,9 +96,7 @@ We also think about who might be left out: people on slow connections, older pho
 
 The best projects leave everyone better off. You get a product that works. Your customers get something useful. We get a client who recommends us. If a project helps only one of those three at the expense of the others, it will not last.
 
-That is why we aim to leave you in control. Your code and your data are yours, and we document what we build so another team could pick it up. We do not want to keep you because you are stuck. We want you to stay because we are useful.
-
-[Image: three overlapping circles labelled Client, Your customers, Us, with "Win-win" in the middle. Alt text: Diagram of three overlapping circles showing a win for the client, their customers and the development team.]
+That is why we aim to leave you in control. Your data is always yours, the code is yours once the final payment clears, and we document what we build so another team could pick it up. We do not want to keep you because you are stuck. We want you to stay because we are useful.
 
 ## What changes in practice
 
@@ -156,7 +150,7 @@ It means building software around the real needs of the people who will use it, 
 
 ### Is it more expensive?
 
-Not usually. Listening early costs far less than rebuilding something nobody wanted. We do not claim a specific saving, because it depends on the project. We scope every project individually, so the best way to get a real number is to ask for a proposal.
+Not usually. Listening early costs far less than rebuilding something nobody wanted. We do not claim a specific saving, because it depends on the project. Our [starting prices](/pricing) are public, and you get a written quote for your project before any work begins.
 
 ### Does this slow down the project?
 

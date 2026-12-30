@@ -44,8 +44,6 @@ Searched on 25 Nov 2026 for trending SEO topics for small businesses. "GEO", "AE
 
 ## Post content (paste this into the `content` field)
 
-# GEO, AEO and SEO: Do You Need to Pay for "AI Optimization"?
-
 You have a website. Perhaps you already pay someone for SEO. Now an email arrives offering a "GEO package" so that AI tools will recommend your business.
 
 Is this a new thing you need to buy? Or the same thing with a new name?

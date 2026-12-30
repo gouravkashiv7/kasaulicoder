@@ -1,6 +1,6 @@
 # Blog 4 draft: What Does Building Software Actually Cost?
 
-Status: DRAFT for Gourav's review. Not published. Nothing here has been added to the database. No price numbers are included (see open item below).
+Status: DRAFT for Gourav's review. Not published. Nothing here has been added to the database. Our prices were copied from `lib/pricing.ts` on 2026-12-30; check them against /pricing before publishing.
 
 ## Fields for the admin form
 
@@ -27,11 +27,9 @@ Searched "how much does custom software development cost" and a second search on
 
 **Common pattern:** all three give dollar ranges that run from about fifteen thousand to over half a million, which is too wide to help anyone. Most numbers come from vendors with something to sell, and none speaks to a small business owner in India or gives figures in rupees. Most say "it depends" and then list fifteen things it depends on.
 
-**Gaps this post fills:** a plain reason why no honest price list exists; what you are really paying for, in order; what pushes cost up and what keeps it down; costs that arrive after launch; fixed price versus time-and-materials in plain words; red flags in quotes (and green flags); how to start small; a questions checklist for any quote; and a worked example with no invented numbers.
+**Gaps this post fills:** a plain reason why no one can quote a final price from one sentence; our own starting prices; what you are really paying for, in order; what pushes cost up and what keeps it down; costs that arrive after launch; fixed price versus time-and-materials in plain words; red flags in quotes (and green flags); how to start small; a questions checklist for any quote; and a worked example with no invented numbers.
 
-**Left out on purpose:** every price and percentage from the top results. The content plan says no price numbers unless Gourav supplies real ranges, and the sources disagree and mostly cite no evidence. The post also does not repeat the "maintenance costs X% a year" rule of thumb, because the sources do not agree on it.
-
-**Open item for Gourav:** if you can share real starting ranges in rupees (for example for a small business tool versus a SaaS first version), tell me and I will add a short table and update the FAQ. Until then the post stays qualitative.
+**Left out on purpose:** every price and percentage from the top results. The only prices in the post are our own published ones. The sources disagree and mostly cite no evidence. The post also does not repeat the "maintenance costs X% a year" rule of thumb, because the sources do not agree on it.
 
 **Fact check list before publishing:**
 1. The post says published estimates for custom software range from a few thousand dollars to over half a million, and that sources vary widely. This comes from the search results; no single figure is quoted.
@@ -39,8 +37,8 @@ Searched "how much does custom software development cost" and a second search on
 3. The post uses no statistics, no client names and no testimonials. The example (a coaching-class owner comparing two quotes) is labelled as imagined.
 
 **Claims about us (confirm before publishing):**
-- We scope each project individually and send a proposal instead of selling fixed packages (confirmed for blog 1).
-- Clients own their code and data, and we document what we build (confirmed for blog 1).
+- We publish starting prices, then scope each project and send a written quote before any work begins. (Matches /pricing.)
+- Clients own their code once the final payment clears, and their data throughout, and we document what we build (confirmed for blog 1).
 - We will say honestly when a smaller start makes sense (confirmed for blogs 1 and 2).
 - NEW: We can include milestone reviews, so you see working pieces and can stop or change direction. (The content plan lists "milestone reviews" under post 15. Please confirm.)
 - NEW: We list what is not included in a proposal. (Blog 1 says "the proposal says what is not included" as a question to ask a team; confirm this is true for us.)
@@ -49,13 +47,11 @@ Searched "how much does custom software development cost" and a second search on
 
 ## Post content (paste this into the `content` field)
 
-# What Does Building Software Actually Cost? An Honest Guide
-
 "How much will it cost?" is the first thing almost everyone asks us. It is a fair question. It is also the hardest one to answer in a single sentence.
 
 Search for it and you will see numbers from a few thousand dollars to over half a million. Most come from companies that want to sell you something. They do not tell you much about **your** project.
 
-So we will not give you a price list here. Instead, we will show you what you are paying for, what makes the price go up or down, and how to tell whether a quote is fair. By the end, you will be able to read any proposal with confidence.
+So we will share our own starting prices below, and explain what sits behind them: what you are paying for, what makes the price go up or down, and how to tell whether a quote is fair. By the end, you will be able to read any proposal with confidence.
 
 ## Why we cannot name a price in one line
 
@@ -63,7 +59,7 @@ Imagine asking a builder, "How much for a house?" The answer depends on the size
 
 Two projects can both be called "an app" and cost very different amounts. One is a simple booking form. The other needs payments, reports, user accounts, and links to five other tools.
 
-That is why we scope each project individually and send a proposal. A fixed package would either overcharge a small project or leave out something a bigger one needs.
+We publish starting prices, then scope each project and send a written quote before any work begins. The starting price tells you roughly where a project begins. The quote tells you what yours will cost.
 
 ## What you are really paying for
 
@@ -76,9 +72,7 @@ Most of the cost is **people's time**: the hours of the people who plan, design,
 | **3. Build** | The developers write the code and connect the pieces. | This is usually the biggest block of time. |
 | **4. Testing** | We try to break it before your users do. | Fixing a bug before launch is cheaper than after. |
 | **5. Launch and hosting** | Putting it online, on servers that stay up. | Servers and tools have running costs. |
-| **6. Care after launch** | Updates, security fixes, backups, small changes. | Software is not "done" on launch day. |
-
-[Image: a six-step horizontal path from Discovery to Care after launch. Alt text: Diagram of the six stages of building software, from discovery to ongoing care.]
+| **6. Care after launch** | Updates, security fixes, monitoring, small changes. | Software is not "done" on launch day. |
 
 ## What pushes the cost up, and what keeps it down
 
@@ -96,6 +90,27 @@ You control more of the price than you think. Here are the main levers.
 | A deadline that is very tight | A realistic schedule |
 
 The most important lever is **how clear the scope is.** When you know what you want, the quote is more accurate and there are fewer surprises.
+
+## Where our own prices start
+
+These are the prices on our [pricing page](/pricing). They are starting prices, not final quotes. We set rupee prices for clients in India and dollar prices for everyone else.
+
+| What we build | Starts at (India) | Starts at (international) |
+| --- | --- | --- |
+| **Launch:** a single-page website | ₹14,999 | $349 |
+| **Business:** a website of up to 8 pages | ₹39,999 | $899 |
+| **Growth:** a website that captures and tracks leads | ₹89,999 | $1,999 |
+| **SaaS / Custom:** a product or custom application | ₹2,50,000 | $5,500 |
+
+Looking after the software once it is live is a separate monthly plan.
+
+| Monthly plan | India | International |
+| --- | --- | --- |
+| **Care:** updates, monitoring and fixes | ₹2,999 | $59 |
+| **Grow:** Care, plus SEO work and a monthly report | ₹9,999 | $199 |
+| **Scale:** Grow, plus priority support and 8 development hours | ₹24,999 | $499 |
+
+Hosting and domain fees charged by your provider are extra in every case.
 
 ## The costs that arrive after launch
 
@@ -191,7 +206,7 @@ Yes, in one form or another. Software that is not updated gets slower, less secu
 
 ### Can I get a number from you today?
 
-We scope every project individually, so the honest answer is: tell us about your project and we will send you a proposal with what is included, what is not, and what to expect after launch.
+You can get a starting price today from our [pricing page](/pricing). For the real figure, tell us about your project. We will send you a written quote with what is included, what is not, and what to expect after launch, before any work begins.
 
 ### Is there a cheaper way to test my idea?
 

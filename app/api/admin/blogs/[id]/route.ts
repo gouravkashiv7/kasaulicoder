@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "@/backend/lib/auth";
 import connectDB from "@/backend/lib/db";
 import Blog from "@/backend/models/Blog";
+import { findUnsupportedMarkup } from "@/lib/blogMarkup";
 
 export async function PATCH(
   req: Request,
@@ -42,6 +43,17 @@ export async function PATCH(
     }
 
     await connectDB();
+
+    if (status === "active") {
+      const stored = await Blog.findById(id, "content");
+      const problems = findUnsupportedMarkup(stored?.content ?? "");
+      if (problems.length > 0) {
+        return NextResponse.json(
+          { error: `Not published. ${problems.join(" ")}` },
+          { status: 400 },
+        );
+      }
+    }
 
     const blog = await Blog.findByIdAndUpdate(
       id,

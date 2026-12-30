@@ -31,8 +31,6 @@ Searched the keyword and read two of the top results in full. Two others could n
 
 ## Post content (paste this into the `content` field)
 
-# From Idea to SaaS: What the First 90 Days Actually Look Like
-
 You have an idea for a software product. You can see it clearly in your head. Now comes the hard part: what do you actually do on Monday morning?
 
 Most guides give you a neat 90-day calendar and a long feature list. Real projects are messier. The best first 90 days are not about building fast. They are about learning fast, spending carefully and treating the first people who trust you with respect.
@@ -52,8 +50,6 @@ Write down answers to these before anything else. A sentence each is enough.
 1. **Who has this problem?** "Small businesses" is too wide. "Dental clinics with two chairs that still book appointments on paper" is a person you can find and talk to.
 2. **What do they do about it today?** A spreadsheet, a WhatsApp group, a notebook, or nothing? The thing they use today is your real competitor.
 3. **Why would they switch?** If the honest answer is "it would be cool", stop and think again.
-
-[Image: A founder at a desk with sticky notes, writing the three questions on a wall. Alt text: Founder planning the first three questions for a SaaS idea]
 
 ## Days 1 to 30: Listen before you build
 
@@ -135,8 +131,6 @@ A typical order for a first version:
 
 Payments and invoicing can often start simple, such as a manual invoice or a payment link, and become automatic once people are paying you. Check what your customers use. In India, that usually means UPI is worth planning for early.
 
-[Image: A simple board with three columns: Must have, Later, Never. Alt text: Sorting product features into must have, later and never]
-
 ## Days 61 to 90: Put it in real hands
 
 ### Start with a few people (weeks 9 and 10)
@@ -190,7 +184,7 @@ A build should be good for everyone involved: you, your customers and the team b
 
 - A clear scope, written down, that can change as you learn.
 - Regular demos, so there are no surprises.
-- You own your code and your data.
+- Your data is yours, and you own the code once the final payment clears.
 - No lock-in. If you want to move on, you can.
 
 ## Frequently asked questions
@@ -201,7 +195,7 @@ You can often reach a **small, usable first version** in about that time if the 
 
 ### How much does it cost?
 
-It depends on what you are building, how many other systems it connects to and how much design it needs. That is why we scope every project individually instead of selling fixed packages. The best way to get a real number is to share your idea and ask for a proposal.
+It depends on what you are building, how many other systems it connects to and how much design it needs. We publish starting prices, then scope each project and send a written quote before any work begins. You can see the [starting prices here](/pricing).
 
 ### Do I need a technical co-founder?
 
