@@ -11,7 +11,7 @@ Status: DRAFT for Gourav's review. Not published. Pairs with [the-retreat-cottag
 
 **Still open:** whether the scheduled calendar import is running. Its schedule is not in the repository, so the text does not say how often it runs.
 
-**Where each statement comes from** (public repository `gouravkashiv7/the-retreat-operations-manager`, commit `1b67d70`)
+**Where each statement comes from** (public repository `gouravkashiv7/the-retreat-operations-manager`, commit `8e07af9`)
 
 | Statement | Source |
 | --- | --- |
@@ -20,6 +20,7 @@ Status: DRAFT for Gourav's review. Not published. Pairs with [the-retreat-cottag
 | Calendar shows own and outside bookings | `src/features/calendar/CalendarBox.jsx`, `useExternalAvailability.js` |
 | Block or open a day from the calendar; booked days refuse | `handleDayClick` in `CalendarBox.jsx`, `createBlock` in `src/services/apiBookings.js` |
 | Calendar links in and out for each room | `src/features/calendar/CalendarSyncSettings.jsx`, `supabase/functions/ical` |
+| Calendar links share dates, not guest names | `supabase/functions/ical`, deployed 30 December 2026 |
 | Placeholder entries skipped, loops avoided, checkout dates corrected | Commits of 11 April 2026; `supabase/functions/sync-external-bookings` |
 | Check-in, check-out, payments, orders, menu, receipts | `src/features/check-in-out`, `bookings`, `orders`, `menu`; `BookingReceipt.jsx` |
 
@@ -45,7 +46,7 @@ We recommended one staff app that uses the same booking records as the guest web
 What we built:
 - A calendar for each room showing direct bookings, blocked days and dates taken on connected travel sites.
 - Blocking a day straight from the calendar to take a room off sale. A day that already has a booking cannot be blocked by mistake.
-- A calendar link for each room, so travel sites can read the property's own bookings.
+- A calendar link for each room, so travel sites can read the property's own bookings. It shares dates, not guest names.
 - Booking, check-in, check-out and payment records.
 - Food orders, a guest menu, and receipts as PDF files.
 - A dashboard of recent bookings, stays and sales.
