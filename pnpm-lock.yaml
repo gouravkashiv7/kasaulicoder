@@ -63,6 +63,9 @@ importers:
       lucide-react:
         specifier: ^0.576.0
         version: 0.576.0(react@19.2.3)
+      mdast-util-from-markdown:
+        specifier: ^2.0.3
+        version: 2.0.3
       mongoose:
         specifier: ^9.13.7
         version: 9.13.7

@@ -50,6 +50,35 @@ test("reads code samples inside list items like the renderer does", () => {
   }
 });
 
+test("allows text that only looks like a tag", () => {
+  for (const ok of [
+    "Array<string> and Promise<Blog> and Map<object>",
+    "if a <b and c> d",
+    "Set <your name> here",
+    "[x](<my file.png>)",
+    "Text\n\n    <div>indented code</div>\n\nText",
+  ])
+    assert.deepEqual(findUnsupportedMarkup(ok), [], ok);
+});
+
+test("flags less common forms of unsupported markup", () => {
+  for (const bad of [
+    "> [Image: x]",
+    "- [Image: x]",
+    "**[Image: x]**",
+    "Title\n===\n\nText",
+    "<>\n\nText\n\n</>",
+    "{/* note */}",
+    'import X from "y"',
+    "export const x = 1;",
+    "- a ` tick\n- <div>\n- another ` tick",
+    'Read <a href="/x">this</a>',
+    "one<br>two",
+    "<motion.div\n  initial={{ opacity: 0 }}\n>",
+  ])
+    assert.equal(findUnsupportedMarkup(bad).length, 1, bad);
+});
+
 test("every draft in docs/blog-drafts can be published as written", () => {
   const dir = new URL("../../../docs/blog-drafts/", import.meta.url);
   const drafts = readdirSync(dir).filter((f) => /^\d+-.*\.md$/.test(f));
