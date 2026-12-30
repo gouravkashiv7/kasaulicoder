@@ -245,14 +245,9 @@ const InsightsArticles = ({ articles }: { articles: Article[] }) => {
                               viewType === "list" ? "justify-center" : ""
                             }`}
                           >
-                            <div className="flex items-center justify-between mb-4">
-                              <span className="text-[10px] font-black uppercase text-primary tracking-widest px-2 py-0.5 bg-primary/10 rounded-full">
-                                {article.tagline.split(" ")[0] || "Tech"}
-                              </span>
-                              <span className="text-[10px] font-bold text-foreground/60 uppercase">
-                                {article.readMinutes} MIN READ
-                              </span>
-                            </div>
+                            <p className="text-[10px] font-bold text-foreground/60 uppercase mb-4">
+                              {article.readMinutes} MIN READ
+                            </p>
                             <h3
                               className={`${
                                 viewType === "grid"
