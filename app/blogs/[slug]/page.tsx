@@ -60,7 +60,13 @@ export default async function BlogPostPage(props: {
     image: new URL(blog.mainImageUrl, baseUrl).href,
     datePublished: blog.createdAt,
     dateModified: blog.updatedAt,
-    author: { "@type": "Person", name: authorOf(blog) },
+    author: {
+      "@type": "Person",
+      name: authorOf(blog),
+      ...(blog.authorId?.profilePath && {
+        url: baseUrl + blog.authorId.profilePath,
+      }),
+    },
     publisher: {
       "@type": "Organization",
       name: "KasauliCoder",

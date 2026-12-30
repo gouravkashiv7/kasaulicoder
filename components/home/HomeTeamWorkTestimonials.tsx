@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { PublicTeamMember } from "@/backend/lib/team";
 import { SectionIntro } from "@/components/ui/marketing";
 import { canOptimizeImage } from "@/lib/imageHosts";
@@ -46,7 +47,16 @@ const HomeTeamWorkTestimonials = ({
               </div>
               <div className="px-3 pt-5 pb-4">
                 <h3 className="font-display text-xl font-bold text-foreground">
-                  {member.name}
+                  {member.profilePath ? (
+                    <Link
+                      href={member.profilePath}
+                      className="hover:text-primary underline underline-offset-4 decoration-primary/40 transition-colors"
+                    >
+                      {member.name}
+                    </Link>
+                  ) : (
+                    member.name
+                  )}
                 </h3>
                 {member.designation && (
                   <p className="text-sm font-semibold text-primary mt-1">

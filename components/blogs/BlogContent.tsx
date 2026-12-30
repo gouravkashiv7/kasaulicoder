@@ -33,6 +33,7 @@ export type BlogType = {
     name: string;
     image?: string;
     designation?: string;
+    profilePath?: string;
   };
   createdAt: string;
   updatedAt: string;
@@ -169,7 +170,16 @@ const BlogContent = ({
                     Written By
                   </span>
                   <span className="font-bold text-foreground/80">
-                    {blog.authorId?.name || blog.writtenBy}
+                    {blog.authorId?.profilePath ? (
+                      <Link
+                        href={blog.authorId.profilePath}
+                        className="hover:text-primary underline underline-offset-4 decoration-primary/40"
+                      >
+                        {blog.authorId.name}
+                      </Link>
+                    ) : (
+                      blog.authorId?.name || blog.writtenBy
+                    )}
                   </span>
                 </div>
               </div>

@@ -1,5 +1,6 @@
 import connectDB from "@/backend/lib/db";
 import { staffImageUrl } from "@/backend/lib/staffImage";
+import { getPublicTeam } from "@/backend/lib/team";
 import Project from "@/backend/models/Project";
 import { cleanUrl, type ShowcaseProject } from "@/lib/projects";
 
@@ -19,11 +20,16 @@ interface RawProject {
 // Public pages only show projects that have at least one real screenshot,
 // so a project without one never appears as an empty placeholder card.
 export async function getShowcaseProjects(
-  options: { status?: "active" | "past"; limit?: number } = {},
+  options: {
+    status?: "active" | "past";
+    limit?: number;
+    memberId?: string;
+  } = {},
 ): Promise<ShowcaseProject[]> {
   await connectDB();
   const filter: Record<string, unknown> = { "media.type": "image" };
   if (options.status) filter.status = options.status;
+  if (options.memberId) filter.members = options.memberId;
 
   let query = Project.find(filter)
     .select("title slug outcome desc tags status featured liveUrl media")
@@ -77,6 +83,7 @@ export interface ProjectDetailData {
     name: string;
     image?: string;
     designation?: string;
+    profilePath?: string;
   }[];
 }
 
@@ -97,6 +104,7 @@ export async function getProjectDetail(
     .lean();
   if (!raw) return null;
   const project = JSON.parse(JSON.stringify(raw));
+  const team = await getPublicTeam();
   return {
     ...project,
     tags: project.tags ?? [],
@@ -106,6 +114,7 @@ export async function getProjectDetail(
       .map((m: { _id: string; image?: string }) => ({
         ...m,
         image: staffImageUrl(m._id, m.image),
+        profilePath: team.find((t) => t._id === m._id)?.profilePath,
       })),
     liveUrl: cleanUrl(project.liveUrl),
     githubUrl: cleanUrl(project.githubUrl),

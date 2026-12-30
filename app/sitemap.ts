@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import connectDB from "@/backend/lib/db";
+import { getPublicTeam } from "@/backend/lib/team";
 import Blog from "@/backend/models/Blog";
 import Project from "@/backend/models/Project";
 
@@ -67,10 +68,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
+  // Team members with public work
+  const teamRoutes = (await getPublicTeam())
+    .filter((member) => member.profilePath)
+    .map((member) => ({
+      url: `${baseUrl}${member.profilePath}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    }));
+
   return [
     ...staticRoutes,
     ...activeProjectRoutes,
     ...recentProjectRoutes,
     ...blogRoutes,
+    ...teamRoutes,
   ];
 }
