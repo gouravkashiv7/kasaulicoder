@@ -82,7 +82,7 @@ test("flags less common forms of unsupported markup", () => {
 test("every draft in docs/blog-drafts can be published as written", () => {
   const dir = new URL("../../../docs/blog-drafts/", import.meta.url);
   const drafts = readdirSync(dir).filter((f) => /^\d+-.*\.md$/.test(f));
-  assert.equal(drafts.length, 9);
+  assert.equal(drafts.length, 12);
   for (const file of drafts) {
     const [, body] = readFileSync(new URL(file, dir), "utf8").split(
       /^## Post content.*$/m,

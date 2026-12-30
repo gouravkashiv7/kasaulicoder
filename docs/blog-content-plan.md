@@ -57,7 +57,10 @@ This replaces the earlier dates. Create each post on the day it goes live, becau
 | 25 Jan | 2. From idea to SaaS |
 | 1 Feb | 1. Why we build software for people |
 | 8 Feb | 20. How to avoid double bookings (publish the Retreat case studies first) |
-| 15 Feb onward | One article a week based on a real project |
+| 15 Feb | 21. How to trust a price comparison site |
+| 22 Feb | 22. What a ₹14,999 website includes (links to post 4) |
+| 1 Mar | 23. What to check before a website goes live (links to post 20) |
+| 8 Mar onward | One article a week based on a real project |
 
 Posts 5 to 16 below have no date. They are ideas to pick from once the project-based articles are out.
 
@@ -188,6 +191,21 @@ Three extra posts on what is being searched for now: AI answers in Google, llms.
 - Slug: `avoid-double-bookings-website-and-travel-sites`
 - Pillar: Practical. Based on The Retreat Cottage and The Retreat Operations Manager.
 - CTA: /services/business-automation, /contact
+
+**21. How to Tell If You Can Trust a Price Comparison Site**
+- Slug: `how-to-trust-a-price-comparison-site`
+- Pillar: Ethics + Practical. Based on Best eSIM Provider and its public ranking, disclosure and price update pages.
+- CTA: /services/product-engineering, /contact
+
+**22. What Do You Get for a ₹14,999 Website?**
+- Slug: `what-does-a-14999-website-include`
+- Pillar: Win-win. Based on `lib/pricing.ts`; update it if a price or term changes.
+- CTA: /pricing, /contact
+
+**23. What to Check Before a Website Goes Live**
+- Slug: `what-to-check-before-website-goes-live`
+- Pillar: Practical. Based on releases of this website, Best eSIM Provider and OffersNudge.
+- CTA: /services/cloud-support, /contact
 
 ## 6. Per-post workflow
 
