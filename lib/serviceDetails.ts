@@ -46,7 +46,7 @@ export const serviceDetails: Record<string, ServiceDetails> = {
       },
       {
         q: "How long does it take?",
-        a: "It depends on how many tools are involved and how well they connect. In one of our projects the outside booking channels only offered calendar feeds, so availability had to be worked out from those without creating double bookings.",
+        a: "It depends on how many tools are involved and how well they connect. In one of our projects the outside booking channels only offered calendar feeds, so availability had to be worked out from those, and staff confirm each request before it becomes a booking.",
       },
       {
         q: "What do you need from us?",

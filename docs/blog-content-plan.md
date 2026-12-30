@@ -56,7 +56,8 @@ This replaces the earlier dates. Create each post on the day it goes live, becau
 | 18 Jan | 17, 18 and 19 together (they link to each other) |
 | 25 Jan | 2. From idea to SaaS |
 | 1 Feb | 1. Why we build software for people |
-| 8 Feb onward | One article a week based on a real project |
+| 8 Feb | 20. How to avoid double bookings (publish the Retreat case studies first) |
+| 15 Feb onward | One article a week based on a real project |
 
 Posts 5 to 16 below have no date. They are ideas to pick from once the project-based articles are out.
 
@@ -180,6 +181,13 @@ Three extra posts on what is being searched for now: AI answers in Google, llms.
 - Slug: `geo-aeo-seo-what-to-pay-for`
 - Pillar: Ethics. Source: Google's guide. Red flags and seven questions to ask an agency.
 - CTA: /services#seo-digital-growth, /pricing, /contact
+
+### Project-based articles
+
+**20. How to Avoid Double Bookings When Guests Book in More Than One Place**
+- Slug: `avoid-double-bookings-website-and-travel-sites`
+- Pillar: Practical. Based on The Retreat Cottage and The Retreat Operations Manager.
+- CTA: /services/business-automation, /contact
 
 ## 6. Per-post workflow
 
