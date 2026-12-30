@@ -188,6 +188,18 @@ export const faqs = [
     a: "You do, once the final payment clears. We keep the right to show the work in our portfolio.",
   },
   {
+    q: "Who owns the domain and hosting accounts?",
+    a: "You do. We set them up in your name or move them to you, and you pay the provider directly.",
+  },
+  {
+    q: "Can another developer take over later?",
+    a: "Yes. Once the final payment clears you get the source code repository, access to the hosting and notes on how to run and deploy it.",
+  },
+  {
+    q: "What happens if I stop a managed plan?",
+    a: "Your site stays yours and keeps running on your hosting. We stop doing updates, monitoring and fixes when the notice period ends.",
+  },
+  {
     q: "What is your refund and cancellation policy?",
     a: "The upfront payment is not refundable once work has started. Monthly managed plans can be cancelled with 30 days' notice. Annual plans are paid for the full year and cannot be cancelled or refunded part-way through.",
   },
