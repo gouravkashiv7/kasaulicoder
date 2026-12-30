@@ -28,7 +28,7 @@ Searched on 25 Nov 2026 for SEO topics that are trending for small businesses, t
 
 **Fact check list before publishing:**
 1. The usage numbers (AI Overviews over 2.5 billion monthly users, AI Mode over one billion) come from Google's own blog post. They are Google's claims about its own product; the post says so.
-2. The Search Console control and the generative AI report were described by Google as rolling out to some site owners in the UK first. Please check whether they are available in your own Search Console before publishing, and edit the "How to check" section to match.
+2. Re-checked 30 December 2026: Google says the Search Console control and AI insights reached all websites on 31 August 2026. The "How to check" section now says so.
 3. Google's guide can change. Re-read the "what you don't need to do" list on the day you publish.
 4. No statistics, client names or results of ours are used.
 
@@ -103,7 +103,7 @@ Google also warns against making a separate page for every possible way of askin
 ## How to check where you stand
 
 1. **Search for what you sell.** Ask the question your customer would ask. See which sites the AI answer links to, and read them. What do they say that your site does not?
-2. **Open Search Console.** Confirm your important pages are indexed. Google has announced a report that shows how your pages appear in its AI features, and a setting to opt in or out. It said these would reach site owners in stages, so you may or may not see them yet.
+2. **Open Search Console.** Confirm your important pages are indexed. It now also shows how your pages appear in Google's AI features, and has a setting to opt in or out. Google says both have been available to all websites since 31 August 2026.
 3. **Read your own page as a stranger.** Does it answer the question in the first few lines? Would you trust it?
 4. **Check your Business Profile.** Hours, phone, services, photos.
 
@@ -126,6 +126,6 @@ So be careful with anyone who guarantees a place in AI answers. We do not promis
 ## Sources
 
 - Google Search Central: [Optimizing your website for generative AI features on Google Search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
-- Google: [New opportunities, control and insights for website owners](https://blog.google/products-and-platforms/products/search/new-controls-website-owners/) (3 June 2026)
+- Google: [New opportunities, control and insights for website owners](https://blog.google/products-and-platforms/products/search/new-controls-website-owners/) (3 June 2026, updated 31 August 2026)
 
 *Written by Gourav Kashiv, KasauliCoder.*

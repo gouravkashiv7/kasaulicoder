@@ -30,7 +30,7 @@ Searched on 25 Nov 2026 for trending SEO topics for small businesses. "GEO", "AE
 **Fact check list before publishing:**
 1. Google's position that optimising for AI search is "still SEO" is paraphrased from its guide. Re-read the guide on the day you publish.
 2. The list of tactics Google says to ignore (special files, chunking, rewriting for AI, fake mentions, special structured data) is from the same guide.
-3. Google's warning about third-party tools that claim to use internal Google metrics is from the same guide.
+3. Google's statement that outside tools have no access to its internal ranking data is from its page on third-party SEO tools (checked 30 December 2026).
 4. No statistics, client names or results of ours are used.
 
 **Claims about us (confirm before publishing):**
@@ -72,7 +72,7 @@ The guide goes further and lists popular "AI tricks" that you can ignore for Goo
 - fake mentions of your brand around the web
 - special structured data made for AI
 
-It also warns about tools that promise ranking success or claim to use "internal" Google numbers. Google says no outside tool has access to those.
+On a [separate page about outside SEO tools](https://developers.google.com/search/docs/fundamentals/third-party-seo), Google says they do not have access to its internal ranking data and cannot guarantee results.
 
 ## A fair limit on that answer
 
@@ -86,7 +86,7 @@ It would be wrong to say nothing has changed. A few things have:
 
 - **People ask longer questions.** Someone may type a whole situation instead of three keywords. Pages that answer real, specific questions do better.
 - **General tips are worth less.** An AI can write a generic list by itself. What it cannot invent is your experience: your cases, your prices, your local knowledge.
-- **There is something new to measure.** Google has announced reporting in Search Console on how pages appear in its AI features. It is arriving in stages, so you may not see it yet.
+- **There is something new to measure.** Search Console now shows how your pages appear in Google's AI features. Google says this has been available to all websites since 31 August 2026.
 - **Your business details matter more.** AI answers can show local businesses, so wrong hours or an old phone number travel further.
 
 None of this needs a new kind of agency. It needs the old work done properly.
@@ -133,5 +133,7 @@ That is how we work. We do not sell a separate GEO package. The work that helps 
 ## Sources
 
 - Google Search Central: [Optimizing your website for generative AI features on Google Search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- Google Search Central: [Guidance on third-party SEO tools and advice](https://developers.google.com/search/docs/fundamentals/third-party-seo)
+- Google: [New opportunities, control and insights for website owners](https://blog.google/products-and-platforms/products/search/new-controls-website-owners/) (3 June 2026, updated 31 August 2026)
 
 *Written by Gourav Kashiv, KasauliCoder.*

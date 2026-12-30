@@ -42,7 +42,7 @@ Searched on 25 Nov 2026 for "llms.txt does it work". Two sources were read in fu
 
 ## Post content (paste this into the `content` field)
 
-If you have read anything about AI and websites this year, you have probably met **llms.txt**. Some agencies now sell it as a must-have. Others call it useless.
+If you have read anything about AI and websites lately, you have probably met **llms.txt**. Some agencies now sell it as a must-have. Others call it useless.
 
 We think you should decide from evidence, so here is what the file is, who actually reads it, and what we do on the sites we build.
 
