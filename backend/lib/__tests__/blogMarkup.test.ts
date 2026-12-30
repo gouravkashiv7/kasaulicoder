@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { findUnsupportedMarkup } from "../../../lib/blogMarkup.ts";
 
@@ -38,4 +39,17 @@ test("still flags markup that follows a code sample", () => {
     findUnsupportedMarkup("```\ncode\n```\n\n<div>\n\n```\nmore\n```").length,
     1,
   );
+});
+
+test("every draft in docs/blog-drafts can be published as written", () => {
+  const dir = new URL("../../../docs/blog-drafts/", import.meta.url);
+  const drafts = readdirSync(dir).filter((f) => /^\d+-.*\.md$/.test(f));
+  assert.equal(drafts.length, 8);
+  for (const file of drafts) {
+    const [, body] = readFileSync(new URL(file, dir), "utf8").split(
+      /^## Post content.*$/m,
+    );
+    assert.ok(body?.trim(), `${file} has no post content`);
+    assert.deepEqual(findUnsupportedMarkup(body), [], file);
+  }
 });

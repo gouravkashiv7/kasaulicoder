@@ -45,7 +45,7 @@ Nothing below may be guessed. Tasks not listed here can start now.
 | B | Approval of the new headline (Task 6) | Task 6 |
 | C | Confirmation of the handover answers (Task 7) | Task 7 |
 | D | Sign-off on each draft's "Claims about us" and fact-check list | Publishing in Task 3 |
-| E | Facts for the three thin case studies; which of the six projects were client work and which are our own products; permission to name clients; the right public URL for Technoledge ERP | Task 10 |
+| E | Facts for the three thin case studies; which of the six projects were client work and which are our own products; permission to name clients | Task 10 |
 | F | Which projects Avinash and Mohit really worked on | Their profile pages (Task 8) |
 
 Terms and Privacy changes should be read by a lawyer before they go live.
@@ -274,7 +274,7 @@ URLs use the existing ids: `product-engineering`, `business-automation`, `seo-di
 - [ ] **Step 1:** Write one template covering: who needed it, how they managed before, constraints, what we recommended and why, what we left out, what we built, what changed, what we learned. Add an `Engagement:` line reading `Client project` or `Our own product`.
 - [ ] **Step 2:** Start with Retreat Cottage and the Operations Manager as one story, linked both ways. The code is public, so describe double-booking handling from the repositories and cite the files in the draft notes.
 - [ ] **Step 3:** Fill in the three thin projects from input E. Omit any heading with no real answer.
-- [ ] **Step 4:** Fix the Technoledge ERP link, or remove it if there is no public production URL.
+- [ ] **Step 4:** Change the Technoledge ERP live URL to `https://jec.campusevo.com` (confirmed by Gourav 2026-12-30; edited in the admin project form).
 - [ ] **Step 5:** Draft articles in this order: hotel availability across two apps; how we check eSIM prices and sources; what ₹14,999 buys; what we check before deploying. Each links to its project and service page.
 - [ ] **Step 6 (Gourav):** Review, then paste into the admin project form and the blog editor.
 

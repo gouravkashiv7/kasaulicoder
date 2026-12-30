@@ -1,7 +1,7 @@
 # KasauliCoder Blog Content Plan
 
 Author byline for every post: **Gourav Kashiv**.
-Plan date: 2026-10-31. Cadence: one post per week, Mondays, starting 2 Nov 2026 (16 posts).
+Plan date: 2026-10-31. Cadence: one post per week, Mondays, starting 4 Jan 2027 (see the publishing order in section 5).
 
 ## 1. Purpose
 
@@ -12,7 +12,7 @@ The blog is how a founder or small-business owner decides KasauliCoder is the ri
 - **Useful to society**: tools that make work easier for real people and local businesses.
 - **Win-win**: the client, their customers and we all come out ahead. No lock-in, no inflated promises.
 
-This matches the site's existing positioning (SaaS and software product development, four service groups, proposals scoped per project instead of fixed packages, no promised search rankings).
+This matches the site's existing positioning (SaaS and software product development, four service groups, published starting prices with a written quote per project, no promised search rankings).
 
 ## 2. Audience
 
@@ -45,103 +45,118 @@ Target mix over 16 posts: 5 / 4 / 4 / 3.
 
 Slugs are suggestions. Each post needs: `title`, `slug`, `tagline`, `description` (SEO summary, about 150 characters), `content`, `mainImageUrl`, `writtenBy` ("Gourav Kashiv"), and `status` set to active when ready (fields from `backend/models/Blog.ts`).
 
-### Month 1: Set the tone (Nov 2026)
+### Publishing order (updated 2026-12-30)
 
-**1. Why We Build Software for People, Not Just for Clients** (2 Nov)
+This replaces the earlier dates. Create each post on the day it goes live, because the public date is the creation date. Drafts link to each other, so keep this order.
+
+| Monday | Publish |
+| --- | --- |
+| 4 Jan 2027 | 3. Talk to your customers (post 4 links to it) |
+| 11 Jan | 4. What software costs |
+| 18 Jan | 17, 18 and 19 together (they link to each other) |
+| 25 Jan | 2. From idea to SaaS |
+| 1 Feb | 1. Why we build software for people |
+| 8 Feb onward | One article a week based on a real project |
+
+Posts 5 to 16 below have no date. They are ideas to pick from once the project-based articles are out.
+
+### Theme 1: Set the tone
+
+**1. Why We Build Software for People, Not Just for Clients**
 - Slug: `why-we-build-software-for-people`
 - Pillar: Win-win. Our principles in one place: customer first, honest scope, useful over flashy.
 - Outline: the problem with "build what the spec says"; our four principles; what that changes in how we quote, build and support; what we will say no to.
 - CTA: /about
 
-**2. From Idea to SaaS: What the First 90 Days Actually Look Like** (9 Nov)
+**2. From Idea to SaaS: What the First 90 Days Actually Look Like**
 - Slug: `idea-to-saas-first-90-days`
 - Pillar: Customer. Audience: founders.
 - Outline: discovery, one core workflow, first usable version, first real users, what gets cut and why.
 - CTA: /services#product-engineering, /pricing
 
-**3. Talk to Your Customers Before You Write a Line of Code** (16 Nov)
+**3. Talk to Your Customers Before You Write a Line of Code**
 - Slug: `talk-to-customers-before-you-build`
 - Pillar: Customer.
 - Outline: five questions to ask ten potential users; how to tell a real problem from a nice idea; a one-page checklist readers can copy.
 - CTA: /contact
 
-**4. What Does Building Software Actually Cost? An Honest Guide** (23 Nov)
+**4. What Does Building Software Actually Cost? An Honest Guide**
 - Slug: `what-does-custom-software-cost`
 - Pillar: Win-win.
-- Outline: what drives cost (scope, integrations, design, hosting, upkeep); why we scope per project instead of selling fixed packages; red flags in quotes; how to start small. No price numbers unless Gourav supplies real ranges.
+- Outline: what drives cost (scope, integrations, design, hosting, upkeep); our own starting prices and why each project still gets a written quote; red flags in quotes; how to start small.
 - CTA: /pricing (request a proposal)
 
-**5. Ethical Software: The Checklist We Use Before We Ship** (30 Nov)
+**5. Ethical Software: The Checklist We Use Before We Ship**
 - Slug: `ethical-software-checklist`
 - Pillar: Ethics.
 - Outline: data we do not collect, consent in plain words, no dark patterns, accessibility, security basics, and a "who could this harm?" check. Turn it into a downloadable checklist.
 - CTA: /contact
 
-### Month 2: Practical value (Dec 2026)
+### Theme 2: Practical value
 
-**6. Is Your Business Ready for Automation? 7 Signs It Is** (7 Dec)
+**6. Is Your Business Ready for Automation? 7 Signs It Is**
 - Slug: `signs-your-business-needs-automation`
 - Pillar: Practical. Audience: small business owners.
 - Outline: re-typed data, manual follow-ups, lost bookings, tools that do not talk to each other; what to automate first and what to leave human.
 - CTA: /services#business-automation
 
-**7. Automation Should Help People, Not Replace Them** (14 Dec)
+**7. Automation Should Help People, Not Replace Them**
 - Slug: `automation-that-helps-people`
 - Pillar: Ethics.
 - Outline: automating drudgery versus automating judgement; keeping a human in the loop; telling staff early and honestly; how it can free time for customer care.
 - CTA: /services#business-automation
 
-**8. Your Website Is Slow. Here Is Why It Costs You Customers** (21 Dec)
+**8. Your Website Is Slow. Here Is Why It Costs You Customers**
 - Slug: `slow-website-costs-customers`
 - Pillar: Practical.
 - Outline: Core Web Vitals in plain words; the usual culprits (large images, heavy scripts, cheap hosting); free tools to measure; what to fix first.
 - CTA: /services#seo-digital-growth
 
-**9. SEO Without the Hype: What Is Actually in Your Control** (28 Dec)
+**9. SEO Without the Hype: What Is Actually in Your Control**
 - Slug: `seo-without-the-hype`
 - Pillar: Ethics + Practical.
 - Outline: technical basics, titles and metadata, useful content, site structure; why nobody can promise rank one and how to spot an agency that does.
 - CTA: /services#seo-digital-growth
 
-**10. Your Data, Your Customers: Privacy Basics for Small Business Software** (4 Jan)
+**10. Your Data, Your Customers: Privacy Basics for Small Business Software**
 - Slug: `privacy-basics-for-small-business-software`
 - Pillar: Ethics.
 - Outline: collect less, store safely, explain plainly, delete when asked; what a privacy policy should really say; link to our own /privacy page as the worked example. Not legal advice; say so.
 - CTA: /privacy
 
-### Month 3: Depth and proof (Jan to Feb 2027)
+### Theme 3: Depth and proof
 
-**11. Software Is Not "Done" at Launch: Why Maintenance Matters** (11 Jan)
+**11. Software Is Not "Done" at Launch: Why Maintenance Matters**
 - Slug: `why-software-maintenance-matters`
 - Pillar: Win-win.
 - Outline: updates, security patches, backups, monitoring; what ongoing support should include; how we hand over so you are never locked in.
 - CTA: /services#cloud-support
 
-**12. Accessible by Default: Building Products Everyone Can Use** (18 Jan)
+**12. Accessible by Default: Building Products Everyone Can Use**
 - Slug: `accessible-software-by-default`
 - Pillar: Ethics + Society.
 - Outline: keyboard use, contrast, readable text, screen readers, slow connections and old phones; low-cost habits that cover most issues; why it also helps business.
 - CTA: /services#product-engineering
 
-**13. Using AI in Your Product Without Fooling Your Users** (25 Jan)
+**13. Using AI in Your Product Without Fooling Your Users**
 - Slug: `using-ai-honestly-in-products`
 - Pillar: Ethics.
 - Outline: tell users when AI is involved; keep a human check on important decisions; avoid making up facts; protect private data; where AI is not worth adding.
 - CTA: /contact
 
-**14. Build Local, Grow Local: Software for Small Towns and Small Businesses** (1 Feb)
+**14. Build Local, Grow Local: Software for Small Towns and Small Businesses**
 - Slug: `software-for-small-businesses-and-towns`
 - Pillar: Society.
 - Outline: why local clinics, shops, schools and tourism businesses are underserved; simple tools (booking, billing, reminders) that fit their budget; how a hill-town team can serve clients anywhere. Use real examples only.
 - CTA: /pricing
 
-**15. A Fair Deal: How We Structure Engagements So Everyone Wins** (8 Feb)
+**15. A Fair Deal: How We Structure Engagements So Everyone Wins**
 - Slug: `fair-software-engagements`
 - Pillar: Win-win.
 - Outline: clear scope, milestone reviews, you own your code and data, plain-language contracts, what happens if plans change. Link /terms.
 - CTA: /terms, /pricing
 
-**16. What We Learned: A Look Back at Our First Season of Posts and Projects** (15 Feb)
+**16. What We Learned: A Look Back at Our First Season of Posts and Projects**
 - Slug: `what-we-learned-first-season`
 - Pillar: Win-win.
 - Outline: honest retrospective from real work; what changed in our approach; what is next. Use only real projects from /projects.
@@ -172,13 +187,12 @@ Three extra posts on what is being searched for now: AI answers in Google, llms.
 2. Draft (the `blog` skill researches the top search results for the keyword and writes the post in simple English).
 3. Gourav reviews for accuracy and voice, and approves.
 4. Add a cover image, then create the post in the admin dashboard with `writtenBy: "Gourav Kashiv"`.
-5. Publish on the scheduled Monday, add a line to the sitemap if it is not generated automatically (check `app/sitemap.ts`), and share the link.
+5. Publish on the scheduled Monday and share the link. The sitemap updates itself.
 
 ## 7. Open items for Gourav
 
 - Which real projects and clients can be named in posts 14 and 16?
-- Any real price ranges to share in post 4? If not, the post stays qualitative.
 - Target search keywords above are not researched yet. Each post gets a keyword and top-result check at drafting time, so treat the titles as working titles.
 - The blog page's hero text ("Insights from the edge", "AI integration, and the future of web architecture") reads more developer-focused than this plan. Worth aligning with the SaaS positioning later; not changed here.
-- Added 25 Nov 2026: the site now publishes starting prices on /pricing. Section 1 above and the draft of post 4 still say we do not sell fixed packages and give no price numbers. Update post 4 before it is published.
-- Added 25 Nov 2026: the blog page does not render Markdown tables (`react-markdown` is used without the GFM plugin). The draft of post 4 uses tables; either convert them to lists or add table support before publishing.
+- Done 30 Dec 2026: posts 1, 2 and 4 now match the published starting prices.
+- Done 30 Dec 2026: the blog now renders Markdown tables.
