@@ -5,6 +5,7 @@ import { profilePaths, teamSlug } from "../../../lib/team.ts";
 test("teamSlug makes a readable URL part from a name", () => {
   assert.equal(teamSlug("Gourav Kashiv"), "gourav-kashiv");
   assert.equal(teamSlug("  A. B  Thakur "), "a-b-thakur");
+  assert.equal(teamSlug("José Núñez"), "jose-nunez");
   assert.equal(teamSlug(""), "");
 });
 

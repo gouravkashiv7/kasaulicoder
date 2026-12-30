@@ -197,9 +197,8 @@ export default function ServiceDetail({
               Tell us what you are trying to do
             </h2>
             <p className="text-lg text-foreground/75 leading-relaxed max-w-2xl mb-8">
-              Describe the problem in your own words. We will ask questions,
-              talk through the options and tell you if you need something
-              smaller.
+              Describe the problem in your own words. We will ask questions and
+              talk through the options with you.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
               <Link

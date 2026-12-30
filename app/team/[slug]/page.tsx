@@ -21,9 +21,15 @@ export async function generateMetadata(props: {
   if (!profile) return { title: "Team Member Not Found" };
 
   const { name, designation } = profile.member;
+  const work = [
+    profile.projects.length > 0 && "projects",
+    profile.articles.length > 0 && "articles",
+  ]
+    .filter(Boolean)
+    .join(" and ");
   return {
     title: name,
-    description: `${name}${designation ? `, ${designation}` : ""} at KasauliCoder: background, projects and articles.`,
+    description: `${name}${designation ? `, ${designation}` : ""} at KasauliCoder. See their ${work}.`,
     alternates: { canonical: `/team/${slug}` },
   };
 }

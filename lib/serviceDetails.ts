@@ -67,7 +67,7 @@ export const serviceDetails: Record<string, ServiceDetails> = {
     questions: [
       {
         q: "What does it cost to start?",
-        a: "Ongoing SEO work is part of the Grow plan, and its monthly price is on this page. Our website builds already include on-page SEO basics. For a one-off review or set of fixes, we send a written quote.",
+        a: "Ongoing SEO work is part of the Grow plan, and its monthly price is on this page. Hosting and domain fees charged by your provider are not included. Our website builds already include on-page SEO basics. If you only need a review or a set of fixes, we scope it and send a written quote.",
       },
       {
         q: "How long does it take?",
@@ -92,7 +92,7 @@ export const serviceDetails: Record<string, ServiceDetails> = {
     questions: [
       {
         q: "What does it cost to start?",
-        a: "Care and Scale are the monthly plans for this work, and their prices are on this page. Hosting and domain fees charged by your provider are not included.",
+        a: "Care and Scale are the monthly plans for ongoing support, and their prices are on this page. Hosting and domain fees charged by your provider are not included. If you only need setup or deployment, we scope it and send a written quote.",
       },
       {
         q: "How long does it take to set up?",
