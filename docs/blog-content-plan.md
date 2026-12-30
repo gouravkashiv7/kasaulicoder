@@ -193,6 +193,6 @@ Three extra posts on what is being searched for now: AI answers in Google, llms.
 
 - Which real projects and clients can be named in posts 14 and 16?
 - Target search keywords above are not researched yet. Each post gets a keyword and top-result check at drafting time, so treat the titles as working titles.
-- The blog page's hero text ("Insights from the edge", "AI integration, and the future of web architecture") reads more developer-focused than this plan. Worth aligning with the SaaS positioning later; not changed here.
+- Done 30 Dec 2026: the blog heading now reads "Practical guides for building and running software".
 - Done 30 Dec 2026: posts 1, 2 and 4 now match the published starting prices.
 - Done 30 Dec 2026: the blog now renders Markdown tables.

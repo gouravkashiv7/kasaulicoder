@@ -49,10 +49,11 @@ const InsightsArticles = ({ articles }: { articles: Article[] }) => {
               animate={{ opacity: 1, y: 0 }}
               className="text-center mb-12"
             >
-              <h1 className="text-5xl md:text-8xl font-black mb-6 tracking-tighter">
-                INSIGHTS
-                <br />
-                <span className="text-primary italic">FROM THE EDGE</span>
+              <h1 className="text-4xl md:text-6xl font-black mb-6 tracking-tighter text-balance max-w-4xl mx-auto">
+                Practical guides for{" "}
+                <span className="text-primary">
+                  building and running software
+                </span>
               </h1>
               <p className="text-foreground/60 text-xl max-w-2xl mx-auto mb-10">
                 Articles on software development, SaaS, SEO and digital products
@@ -244,14 +245,9 @@ const InsightsArticles = ({ articles }: { articles: Article[] }) => {
                               viewType === "list" ? "justify-center" : ""
                             }`}
                           >
-                            <div className="flex items-center justify-between mb-4">
-                              <span className="text-[10px] font-black uppercase text-primary tracking-widest px-2 py-0.5 bg-primary/10 rounded-full">
-                                {article.tagline.split(" ")[0] || "Tech"}
-                              </span>
-                              <span className="text-[10px] font-bold text-foreground/60 uppercase">
-                                {article.readMinutes} MIN READ
-                              </span>
-                            </div>
+                            <p className="text-[10px] font-bold text-foreground/60 uppercase mb-4">
+                              {article.readMinutes} MIN READ
+                            </p>
                             <h3
                               className={`${
                                 viewType === "grid"

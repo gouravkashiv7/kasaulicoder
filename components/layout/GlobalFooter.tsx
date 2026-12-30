@@ -114,7 +114,7 @@ const GlobalFooter = () => {
             </span>
           </Link>
           <p className="font-display text-lg font-semibold text-foreground">
-            SaaS Solutions that Drive Growth
+            Software built around the people who use it
           </p>
           <p className="text-sm text-foreground/65 leading-relaxed">
             A SaaS and software product development company. We build SaaS

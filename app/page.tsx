@@ -5,7 +5,7 @@ import HomeVisionHero from "@/components/home/HomeVisionHero";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "KasauliCoder | SaaS Solutions that Drive Growth",
+    absolute: "KasauliCoder | Custom Software & SaaS Development",
   },
   description:
     "KasauliCoder designs and develops SaaS products, custom software and web applications, with business automation, SEO, UI/UX, cloud infrastructure and technical support for businesses.",

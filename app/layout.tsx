@@ -33,7 +33,7 @@ const organizationJsonLd = {
   name: "KasauliCoder",
   url: baseUrl,
   logo: `${baseUrl}/logo.png`,
-  slogan: "SaaS Solutions that Drive Growth",
+  slogan: "Software built around the people who use it",
   description:
     "KasauliCoder is a SaaS and software product development company building SaaS products, custom software and web applications, with business automation, SEO, cloud infrastructure and technical support.",
   ...organizationFacts(company),
@@ -43,7 +43,7 @@ const organizationJsonLd = {
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: "KasauliCoder | SaaS Solutions that Drive Growth",
+    default: "KasauliCoder | Custom Software & SaaS Development",
     template: "%s | KasauliCoder",
   },
   description:
