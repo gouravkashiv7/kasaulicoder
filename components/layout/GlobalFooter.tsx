@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { company } from "@/lib/company";
 import { serviceGroups } from "@/lib/services";
 
 const LogoGif = ({ size }: { size: number }) => {
@@ -149,7 +150,22 @@ const GlobalFooter = () => {
       </div>
 
       <div className="max-w-7xl mx-auto mt-14 pt-8 border-t border-foreground/10 text-sm text-foreground/70">
-        © {new Date().getFullYear()} KasauliCoder. All rights reserved.
+        <p>
+          © {new Date().getFullYear()} {company.legalName ?? "KasauliCoder"}.
+          All rights reserved.
+        </p>
+        {company.address && <p className="mt-2">{company.address}</p>}
+        {company.email && (
+          <p className="mt-2">
+            <a
+              href={`mailto:${company.email}`}
+              className="hover:text-primary transition-colors"
+            >
+              {company.email}
+            </a>
+          </p>
+        )}
+        {company.registration && <p className="mt-2">{company.registration}</p>}
       </div>
     </footer>
   );

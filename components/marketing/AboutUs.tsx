@@ -10,6 +10,7 @@ import {
   secondaryButton,
   textLink,
 } from "@/components/ui/marketing";
+import { company } from "@/lib/company";
 import { serviceGroups } from "@/lib/services";
 
 const approach = [
@@ -30,6 +31,14 @@ const approach = [
     desc: "We set up hosting and deployment, and can stay on to maintain and support what we have built.",
   },
 ];
+
+const companyDetails = [
+  { label: "Legal name", value: company.legalName },
+  { label: "Address", value: company.address },
+  { label: "Email", value: company.email },
+  { label: "Phone", value: company.phone },
+  { label: "Registration", value: company.registration },
+].filter((detail) => detail.value);
 
 const AboutUs = ({
   technologies,
@@ -174,6 +183,35 @@ const AboutUs = ({
         )}
 
         <HomeTeamWorkTestimonials teamMembers={team} />
+
+        {companyDetails.length > 0 && (
+          <section
+            aria-labelledby="company-details-heading"
+            className="px-4 sm:px-6 pt-20 sm:pt-28"
+          >
+            <div className="max-w-7xl mx-auto">
+              <SectionIntro
+                id="company-details-heading"
+                title="Company details"
+              />
+              <dl className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {companyDetails.map((detail) => (
+                  <div
+                    key={detail.label}
+                    className="rounded-2xl border border-foreground/10 bg-background/80 backdrop-blur-md p-6"
+                  >
+                    <dt className="text-sm text-foreground/70 mb-1">
+                      {detail.label}
+                    </dt>
+                    <dd className="font-semibold wrap-break-word">
+                      {detail.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+        )}
 
         {/* Working with us */}
         <section

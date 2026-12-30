@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import SiteHeader from "@/components/layout/SiteHeader";
 import MotionProvider from "@/components/ui/motion-provider";
+import { company, organizationFacts } from "@/lib/company";
 import { serviceGroups } from "@/lib/services";
 
 const outfit = Outfit({
@@ -35,6 +36,7 @@ const organizationJsonLd = {
   slogan: "SaaS Solutions that Drive Growth",
   description:
     "KasauliCoder is a SaaS and software product development company building SaaS products, custom software and web applications, with business automation, SEO, cloud infrastructure and technical support.",
+  ...organizationFacts(company),
   knowsAbout: serviceGroups.flatMap((group) => group.includes),
 };
 

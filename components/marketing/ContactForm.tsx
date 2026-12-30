@@ -4,7 +4,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import type React from "react";
 import { useState } from "react";
 import GlobalFooter from "@/components/layout/GlobalFooter";
-import { Icon } from "@/components/ui/marketing";
+import { Icon, textLink } from "@/components/ui/marketing";
+import { company } from "@/lib/company";
 import { serviceGroups } from "@/lib/services";
 
 const NOT_SURE = "Not sure yet";
@@ -138,6 +139,33 @@ const ContactForm = ({
                 </li>
               ))}
             </ol>
+
+            {(company.email || company.phone) && (
+              <>
+                <h2 className="font-display text-lg font-bold mt-10 mb-4">
+                  Other ways to reach us
+                </h2>
+                <ul className="space-y-2">
+                  {company.email && (
+                    <li>
+                      <a href={`mailto:${company.email}`} className={textLink}>
+                        {company.email}
+                      </a>
+                    </li>
+                  )}
+                  {company.phone && (
+                    <li>
+                      <a
+                        href={`tel:${company.phone.replace(/[^\d+]/g, "")}`}
+                        className={textLink}
+                      >
+                        {company.phone}
+                      </a>
+                    </li>
+                  )}
+                </ul>
+              </>
+            )}
           </div>
 
           {/* Form */}
